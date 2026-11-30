@@ -15,14 +15,17 @@
 import hashlib
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT, now_jst, summary, threads_publish, x_length, x_publish  # noqa: E402
+from media_post import check_images, load_media_posts, prepare_media_post  # noqa: E402
 
 PLATFORM = os.environ.get("PLATFORM", "threads")
 POSTS_FILE = os.path.join(ROOT, os.environ.get("POSTS_FILE", "posts.txt"))
 STATE_FILE = os.path.join(ROOT, os.environ.get("STATE_FILE", "state/posted.tsv"))
+PENDING_MEDIA = "pending-media"
 LOW_STOCK = 9  # 残りがこれ以下になったら知らせる
 NAME = {"threads": "Threads", "x": "X"}[PLATFORM]
 
@@ -45,6 +48,10 @@ def load_posts():
 
 def post_id(text):
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
+
+
+def record_id(text, campaign):
+    return post_id("media:" + campaign["id"]) if campaign else post_id(text)
 
 
 def too_long(text):
@@ -81,6 +88,35 @@ def keys_ready():
     return bool(os.environ.get("THREADS_TOKEN"))
 
 
+def append_state(row, result):
+    os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
+    with open(STATE_FILE, "a", encoding="utf-8") as f:
+        f.write(f"{row}\t{result}\n")
+
+
+def publish_media(text, campaign, images, row):
+    publish = prepare_media_post(PLATFORM, text, campaign, images)
+    append_state(row, PENDING_MEDIA)
+    # Persist the claim before the public POST. A lost API response or a failed
+    # final state push must not send the same campaign again on the next run.
+    state_path = os.path.relpath(STATE_FILE, ROOT)
+    subprocess.run(["bash", "scripts/save_state.sh", f"{NAME}の画像投稿を確保", state_path],
+                   cwd=ROOT, check=True)
+    try:
+        media_id = publish()
+    except Exception:
+        summary(f"⚠️ {NAME}の画像投稿は結果確認が必要です。重複防止のため、この投稿は自動で再送しません。")
+        raise
+    with open(STATE_FILE, encoding="utf-8") as f:
+        lines = f.readlines()
+    pending_line = f"{row}\t{PENDING_MEDIA}\n"
+    if pending_line not in lines:
+        raise RuntimeError("投稿結果を確認しましたが、確保した記録が見つかりません。")
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        f.writelines(f"{row}\t{media_id}\n" if line == pending_line else line for line in lines)
+    return media_id
+
+
 def main():
     dry = os.environ.get("DRY_RUN") == "1"
     force = os.environ.get("FORCE") == "1"
@@ -88,8 +124,8 @@ def main():
     today = now.strftime("%Y-%m-%d")
     slot = slot_of(now)
 
-    posts = load_posts()
-    for i, p in enumerate(posts, 1):
+    posts = load_media_posts(PLATFORM) + [(text, None) for text in load_posts()]
+    for i, (p, _) in enumerate(posts, 1):
         bad, detail = too_long(p)
         if bad:
             summary(f"❌ {i}番目の投稿が長すぎます：{detail}")
@@ -101,15 +137,17 @@ def main():
         summary(f"⏭ 今日の{slot}の{NAME}投稿はもう済んでいるので、今回はお休みします。")
         return
 
-    remaining = [p for p in posts if post_id(p) not in done]
+    remaining = [(text, campaign) for text, campaign in posts if record_id(text, campaign) not in done]
     if not remaining:
         summary(f"⚠️ {NAME}の投稿ストックがなくなりました。投稿リストに追加してください。")
         sys.exit(1)
 
-    text = remaining[0]
-    number = posts.index(text) + 1
+    text, campaign = remaining[0]
+    number = posts.index((text, campaign)) + 1
+    images = check_images(campaign) if campaign else []
     if dry:
-        summary(f"🧪 お試しモード（{NAME}には投稿しません）\n次に出るのは {number}番:\n\n{text}\n\n残り {len(remaining)}本")
+        media = "\n画像 " + str(len(images)) + "枚\n" + "\n".join(images) if images else ""
+        summary(f"🧪 お試しモード（{NAME}には投稿しません）\n次に出るのは {number}番:\n\n{text}{media}\n\n残り {len(remaining)}本")
         return
 
     if not keys_ready():
@@ -119,13 +157,15 @@ def main():
         summary(f"⏸ {NAME}の鍵がまだ登録されていないので、投稿はお休みしています。")
         return
 
-    media_id = threads_publish(os.environ["THREADS_TOKEN"], text) if PLATFORM == "threads" else x_publish(text)
-    os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
-    with open(STATE_FILE, "a", encoding="utf-8") as f:
-        f.write(f"{post_id(text)}\t{today}\t{slot}\t{number}\t{media_id}\n")
+    row = f"{record_id(text, campaign)}\t{today}\t{slot}\t{number}"
+    if campaign:
+        media_id = publish_media(text, campaign, images, row)
+    else:
+        media_id = threads_publish(os.environ["THREADS_TOKEN"], text) if PLATFORM == "threads" else x_publish(text)
+        append_state(row, media_id)
 
     left = len(remaining) - 1
-    summary(f"✅ {today} {slot}：{NAME}に{number}番を投稿しました。残り {left}本")
+    summary(f"✅ {today} {slot}：{NAME}に{number}番を投稿しました（投稿ID: {media_id}）。残り {left}本")
     if left <= LOW_STOCK:
         summary(f"⚠️ {NAME}のストックが残り{left}本です。そろそろ次の分を作りましょう。")
 
