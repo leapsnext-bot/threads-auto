@@ -6,10 +6,13 @@
   🔵 blue   … 参加したい・参加方法を聞いている → 予約リンク付きで返す
   🔴 red    … 批判・クレーム・お金/投資/収入・個人情報・判断が難しいもの → 返信せず、カリスマに通知
   ⚪ skip   … スパム・宣伝・意味のないもの → 何もしない
+  🤝 goen   … 「ご縁シェア」への応募 → 応募用のLINE（プロライン）URLを返す
+              （#ご縁シェア の投稿に「ご縁」とコメントした人は、AIを使わずに必ずこれになる）
 
 最初の1回目は「今」を基準日として記録するだけで、過去のコメントには返信しない。
 
 環境変数: THREADS_TOKEN, ANTHROPIC_API_KEY, DRY_RUN=1（返信せず判定結果だけ表示）
+          GOEN_LINE_URL … ご縁シェア応募用のLINE登録URL（GitHubの Variables に登録。未登録の間は返信せず通知だけ）
 """
 import json
 import os
@@ -23,6 +26,13 @@ from common import ROOT, ask_claude, notify_owner, now_jst, summary, threads_get
 
 STATE_FILE = os.path.join(ROOT, "state", "reply_state.json")
 LIVE_URL = "https://live.leaps-kingdom.com/"
+GOEN_LINE_URL = os.environ.get("GOEN_LINE_URL", "").strip()
+GOEN_TAG = "#ご縁シェア"
+GOEN_REPLIES = [
+    "ご応募ありがとうございます！こちらのLINEから「探している人」を教えてください👉 {url}\n内容を確認して、ご縁シェアで紹介させてもらいますね。",
+    "ありがとうございます！LINEで「こんな人を探してます」を送ってもらえたら、確認して紹介しますね👉 {url}",
+    "うれしいです！応募はこちらのLINEからお願いします👉 {url}\n人としてのご縁、しっかり届けます。",
+]
 MAX_PER_RUN = 10
 LOOKBACK_POSTS = 15
 
@@ -45,6 +55,7 @@ SYSTEM = f"""あなたは Threads アカウント leaps.takahide（あらいた�
 ・blue：「参加したい」「どうやって参加するの？」などはっきり聞いている → 予約リンク {LIVE_URL} を入れて案内する
 ・red：批判・クレーム・怒り、お金/収入/投資/副業でいくら稼げるか、個人的な相談や個人情報、医療・法律、ムアライフ・旅行・FIREの話題、判断に迷うもの → 返信しない（reply は空）
 ・skip：スパム、宣伝、関係ない書き込み → 返信しない（reply は空）
+・goen：「ご縁シェア」で自分の「こんな人を探してます」を紹介してほしい、応募したい、と言っている → reply は空でよい（決まった文章を自動で返す）
 
 【返信のルール】
 ・1〜2文、80文字くらいまで。毎回言い回しを変える
@@ -56,7 +67,7 @@ SYSTEM = f"""あなたは Threads アカウント leaps.takahide（あらいた�
 
 【出力】
 次のJSONだけを出力する（前後に文章をつけない）:
-{{"category": "green|yellow|blue|red|skip", "reply": "返信文（red/skipは空文字）", "reason": "判断理由をひと言"}}
+{{"category": "green|yellow|blue|red|skip|goen", "reply": "返信文（red/skipは空文字）", "reason": "判断理由をひと言"}}
 """
 
 
@@ -79,7 +90,22 @@ def parse_time(s):
     return datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z")
 
 
+def goen_result(reason):
+    """ご縁シェア応募への返信（決まった文章＋LINEのURL）"""
+    if not GOEN_LINE_URL:
+        return {"category": "red", "reply": "",
+                "reason": f"ご縁シェアの応募です（{reason}）。応募用LINEのURLが未登録なので返信していません"}
+    tmpl = GOEN_REPLIES[int(time.time()) % len(GOEN_REPLIES)]
+    return {"category": "goen", "reply": tmpl.format(url=GOEN_LINE_URL), "reason": reason}
+
+
+def is_goen_entry(post_text, comment_text):
+    return GOEN_TAG in (post_text or "") and "ご縁" in (comment_text or "") and len(comment_text) <= 60
+
+
 def judge(post_text, comment_text):
+    if is_goen_entry(post_text, comment_text):
+        return goen_result("#ご縁シェア の投稿に「ご縁」とコメント")
     user = f"【元の投稿】\n{post_text[:400]}\n\n【ついたコメント】\n{comment_text[:500]}"
     raw = ask_claude(SYSTEM, user)
     m = re.search(r"\{.*\}", raw, re.S)
@@ -91,8 +117,10 @@ def judge(post_text, comment_text):
         return {"category": "red", "reply": "", "reason": "AIの答えが読み取れなかった"}
     cat = res.get("category", "red")
     reply = (res.get("reply") or "").strip()
-    if cat not in ("green", "yellow", "blue", "red", "skip"):
+    if cat not in ("green", "yellow", "blue", "red", "skip", "goen"):
         cat = "red"
+    if cat == "goen":
+        return goen_result("AIが応募と判断")
     # 安全装置
     if cat in ("green", "yellow", "blue"):
         if not reply or len(reply) > 200 or any(w in reply for w in NG_WORDS):
@@ -140,13 +168,13 @@ def main():
         summary("💤 新しいコメントはありませんでした。")
         return
 
-    icons = {"green": "🟢", "yellow": "🟡", "blue": "🔵", "red": "🔴", "skip": "⚪"}
+    icons = {"green": "🟢", "yellow": "🟡", "blue": "🔵", "red": "🔴", "skip": "⚪", "goen": "🤝"}
     reds, lines = [], []
     for p, c in targets[:MAX_PER_RUN]:
         res = judge(p.get("text", ""), c["text"])
         cat = res["category"]
         line = f"{icons[cat]} @{c.get('username','?')}「{c['text'][:60]}」"
-        if cat in ("green", "yellow", "blue"):
+        if cat in ("green", "yellow", "blue", "goen"):
             if dry:
                 line += f"\n　→（お試しなので送信しない）{res['reply']}"
             else:
