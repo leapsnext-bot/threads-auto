@@ -46,6 +46,17 @@ def load_posts():
     return [p for p in posts if p]
 
 
+SLOT_MARK = {"［朝］": "朝", "［昼］": "昼", "［夜］": "夜"}
+
+
+def split_slot(post):
+    """本文の1行目が［朝］［昼］［夜］なら、その時間帯専用の投稿として扱う（印は投稿しない）"""
+    first, _, rest = post.partition("\n")
+    if first.strip() in SLOT_MARK:
+        return rest.strip(), SLOT_MARK[first.strip()]
+    return post, None
+
+
 def post_id(text):
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
 
@@ -124,7 +135,12 @@ def main():
     today = now.strftime("%Y-%m-%d")
     slot = slot_of(now)
 
-    posts = load_media_posts(PLATFORM) + [(text, None) for text in load_posts()]
+    slots = {}
+    posts = load_media_posts(PLATFORM)
+    for raw in load_posts():
+        text, want = split_slot(raw)
+        posts.append((text, None))
+        slots[len(posts) - 1] = want
     for i, (p, _) in enumerate(posts, 1):
         bad, detail = too_long(p)
         if bad:
@@ -137,13 +153,21 @@ def main():
         summary(f"⏭ 今日の{slot}の{NAME}投稿はもう済んでいるので、今回はお休みします。")
         return
 
-    remaining = [(text, campaign) for text, campaign in posts if record_id(text, campaign) not in done]
+    remaining = [(i, text, campaign) for i, (text, campaign) in enumerate(posts)
+                 if record_id(text, campaign) not in done]
     if not remaining:
         summary(f"⚠️ {NAME}の投稿ストックがなくなりました。投稿リストに追加してください。")
         sys.exit(1)
+    # ［朝］［昼］［夜］の印がある投稿は、その時間帯にだけ出す
+    fits = [r for r in remaining if slots.get(r[0]) in (None, slot)]
+    if not fits:
+        if not (force or dry):
+            summary(f"⏭ 今の時間帯（{slot}）に出す投稿がないので、今回はお休みします。")
+            return
+        fits = remaining
 
-    text, campaign = remaining[0]
-    number = posts.index((text, campaign)) + 1
+    idx, text, campaign = fits[0]
+    number = idx + 1
     images = check_images(campaign) if campaign else []
     if dry:
         media = "\n画像 " + str(len(images)) + "枚\n" + "\n".join(images) if images else ""
