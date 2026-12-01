@@ -26,7 +26,7 @@ from common import ROOT, ask_claude, notify_owner, now_jst, summary, threads_get
 
 STATE_FILE = os.path.join(ROOT, "state", "reply_state.json")
 LIVE_URL = "https://live.leaps-kingdom.com/"
-GOEN_LINE_URL = os.environ.get("GOEN_LINE_URL", "").strip()
+GOEN_LINE_URL = os.environ.get("GOEN_LINE_URL", "").strip() or "https://lin.ee/dr2Go4L"
 GOEN_TAG = "#ご縁シェア"
 GOEN_REPLIES = [
     "ご応募ありがとうございます！こちらのLINEから「探している人」を教えてください👉 {url}\n内容を確認して、ご縁シェアで紹介させてもらいますね。",
