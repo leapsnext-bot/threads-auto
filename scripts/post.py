@@ -83,14 +83,19 @@ def load_state():
 
 
 def slot_of(now):
+    # GitHubが遅れて0〜5時に動いたときも「前の日の夜」として扱う（深夜に投稿がずれないように）
     h = now.hour
     if 5 <= h < 10:
         return "朝"
     if 10 <= h < 16:
         return "昼"
-    if 16 <= h < 24:
-        return "夜"
-    return "深夜"
+    return "夜"
+
+
+def day_of(now):
+    """5時で日付を切り替える（0〜5時は前の日の扱い）"""
+    from datetime import timedelta
+    return (now - timedelta(hours=5)).strftime("%Y-%m-%d")
 
 
 def keys_ready():
@@ -132,7 +137,7 @@ def main():
     dry = os.environ.get("DRY_RUN") == "1"
     force = os.environ.get("FORCE") == "1"
     now = now_jst()
-    today = now.strftime("%Y-%m-%d")
+    today = day_of(now)
     slot = slot_of(now)
 
     slots = {}
