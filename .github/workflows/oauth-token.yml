@@ -1,0 +1,35 @@
+name: Threadsの鍵をURLから登録
+
+on:
+  workflow_dispatch:
+    inputs:
+      auth_url:
+        description: "許可したあとにアドレス欄に出たURL（まるごと貼る）"
+        required: true
+      account:
+        description: "どのアカウントの鍵か"
+        type: choice
+        options: ["tabino_urawaza", "leaps.takahide"]
+        default: "tabino_urawaza"
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: 鍵を作ってGitHubに登録する
+        env:
+          AUTH_URL: ${{ inputs.auth_url }}
+          EXPECT_USER: ${{ inputs.account }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          NEW_TOKEN=$(python scripts/oauth_exchange.py)
+          echo "::add-mask::$NEW_TOKEN"
+          if [ "$EXPECT_USER" = "tabino_urawaza" ]; then NAME=THREADS_TOKEN_TRAVEL; else NAME=THREADS_TOKEN; fi
+          printf '%s' "$NEW_TOKEN" | gh secret set "$NAME" --repo "$GITHUB_REPOSITORY"
+          echo "✅ @$EXPECT_USER の鍵を $NAME に登録しました。次の投稿時刻から自動で動きます。" >> "$GITHUB_STEP_SUMMARY"
