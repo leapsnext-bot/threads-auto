@@ -1,0 +1,30 @@
+name: Threadsの反応を集める
+
+on:
+  schedule:
+    - cron: "43 20 * * *"  # 毎朝 日本時間 5:43ごろ（司令室の朝の更新より前）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-insights
+  cancel-in-progress: false
+
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: 反応を集める
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: python scripts/insights.py
+      - name: 記録を保存
+        if: success()
+        run: scripts/save_state.sh "Threadsの反応を更新" state/insights.json

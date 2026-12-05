@@ -133,6 +133,28 @@ def publish_media(text, campaign, images, row):
     return media_id
 
 
+def card_url(text):
+    """AI司令室などのカード画像（images/cards/<投稿ID>.png）があれば、その公開URLを返す"""
+    path = os.path.join(ROOT, "images", "cards", f"{post_id(text)}.png")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not os.path.exists(path) or not repo:
+        return None
+    return f"https://raw.githubusercontent.com/{repo}/main/images/cards/{post_id(text)}.png"
+
+
+def publish_threads(text):
+    token = os.environ["THREADS_TOKEN"]
+    url = card_url(text)
+    if url:
+        try:
+            return threads_publish(token, text, image_url=url)
+        except RuntimeError as e:
+            if "下書きの作成に失敗" not in str(e):
+                raise
+            summary(f"⚠️ 画像付きの投稿ができなかったので、文字だけで投稿します（{e}）")
+    return threads_publish(token, text)
+
+
 def main():
     dry = os.environ.get("DRY_RUN") == "1"
     force = os.environ.get("FORCE") == "1"
@@ -190,7 +212,7 @@ def main():
     if campaign:
         media_id = publish_media(text, campaign, images, row)
     else:
-        media_id = threads_publish(os.environ["THREADS_TOKEN"], text) if PLATFORM == "threads" else x_publish(text)
+        media_id = publish_threads(text) if PLATFORM == "threads" else x_publish(text)
         append_state(row, media_id)
 
     left = len(remaining) - 1
