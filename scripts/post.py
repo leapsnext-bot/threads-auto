@@ -163,7 +163,8 @@ def main():
     slot = slot_of(now)
 
     slots = {}
-    posts = load_media_posts(PLATFORM)
+    # 画像付きの特別投稿（media-posts.json）は、メインのアカウントだけで使う
+    posts = [] if os.environ.get("USE_MEDIA_POSTS") == "0" else load_media_posts(PLATFORM)
     for raw in load_posts():
         text, want = split_slot(raw)
         posts.append((text, None))

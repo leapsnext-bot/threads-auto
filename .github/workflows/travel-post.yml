@@ -1,0 +1,48 @@
+name: 旅行アカウント自動投稿
+
+on:
+  schedule:
+    # 時刻は世界標準時（日本時間 −9時間）
+    - cron: "17 23 * * *"  # 日本時間 8:17ごろ
+    - cron: "47 3 * * *"   # 日本時間 12:47ごろ
+    - cron: "17 11 * * *"  # 日本時間 20:17ごろ
+    - cron: "17 1 * * *"   # 予備：日本時間 10:17ごろ
+    - cron: "47 5 * * *"   # 予備：日本時間 14:47ごろ
+    - cron: "17 13 * * *"  # 予備：日本時間 22:17ごろ
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "お試し＝投稿せず確認だけ／今すぐ投稿＝1本投稿する"
+        type: choice
+        options: ["お試し", "今すぐ投稿"]
+        default: "お試し"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: travel-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: 投稿する
+        env:
+          PLATFORM: threads
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN_TRAVEL }}
+          POSTS_FILE: posts_travel.txt
+          STATE_FILE: state/travel_posted.tsv
+          USE_MEDIA_POSTS: "0"
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'お試し' && '1' || '0' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        run: python scripts/post.py
+      - name: 投稿の記録を保存
+        if: success()
+        run: scripts/save_state.sh "旅行アカウントの投稿記録を更新" state/travel_posted.tsv

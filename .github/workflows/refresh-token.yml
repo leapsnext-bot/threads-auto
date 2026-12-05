@@ -24,3 +24,14 @@ jobs:
           echo "::add-mask::$NEW_TOKEN"
           printf '%s' "$NEW_TOKEN" | gh secret set THREADS_TOKEN --repo "$GITHUB_REPOSITORY"
           echo "✅ 鍵を更新しました（あと60日有効）" >> "$GITHUB_STEP_SUMMARY"
+      - name: 旅行アカウントの鍵も更新する（登録されているときだけ）
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN_TRAVEL }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$THREADS_TOKEN" ]; then echo "旅行アカウントの鍵はまだ登録されていません"; exit 0; fi
+          NEW_TOKEN=$(python scripts/refresh_token.py)
+          echo "::add-mask::$NEW_TOKEN"
+          printf '%s' "$NEW_TOKEN" | gh secret set THREADS_TOKEN_TRAVEL --repo "$GITHUB_REPOSITORY"
+          echo "✅ 旅行アカウントの鍵も更新しました" >> "$GITHUB_STEP_SUMMARY"
