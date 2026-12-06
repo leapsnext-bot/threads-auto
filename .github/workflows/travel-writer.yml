@@ -1,0 +1,33 @@
+name: 旅行のお得情報を毎週作り足す
+
+on:
+  schedule:
+    - cron: "17 19 * * 0"  # 毎週月曜 日本時間 4:17ごろ
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: travel-writer
+  cancel-in-progress: false
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install requests pillow
+          sudo apt-get install -y -q fonts-noto-cjk >/dev/null
+      - name: 最新のお得情報を調べて投稿を作る
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/travel_writer.py
+      - name: カード画像を作る
+        run: python scripts/travel_cards.py
+      - name: 保存
+        run: scripts/save_state.sh "旅行のお得情報を作り足し" posts_travel.txt x_posts.txt images/cards state/travel_sources.md

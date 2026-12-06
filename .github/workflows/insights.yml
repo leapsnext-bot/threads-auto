@@ -33,6 +33,13 @@ jobs:
           INSIGHTS_OUT: state/travel_insights.json
         run: |
           if [ -f state/travel_posted.tsv ]; then python scripts/insights.py; else echo "旅行アカウントはまだ投稿がありません"; fi
+      - name: 毎日の伸びを記録（Xのフォロワー数も）
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: python scripts/growth.py
       - name: 記録を保存
         if: success()
-        run: scripts/save_state.sh "Threadsの反応を更新" state/insights.json state/travel_insights.json
+        run: scripts/save_state.sh "Threadsの反応を更新" state/insights.json state/travel_insights.json state/growth.tsv state/growth.json
