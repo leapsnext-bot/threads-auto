@@ -40,6 +40,7 @@ jobs:
           POSTS_FILE: posts_travel.txt
           STATE_FILE: state/travel_posted.tsv
           USE_MEDIA_POSTS: "0"
+          SELF_REPLY: "👇無料LINEで裏技を受け取る\nhttps://lin.ee/WlWeervX"
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'お試し' && '1' || '0' }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
         run: python scripts/post.py

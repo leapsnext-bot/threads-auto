@@ -25,6 +25,14 @@ jobs:
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
         run: python scripts/insights.py
+      - name: 旅行アカウントの反応を集める
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN_TRAVEL }}
+          POSTS_FILE: posts_travel.txt
+          INSIGHTS_POSTED: state/travel_posted.tsv
+          INSIGHTS_OUT: state/travel_insights.json
+        run: |
+          if [ -f state/travel_posted.tsv ]; then python scripts/insights.py; else echo "旅行アカウントはまだ投稿がありません"; fi
       - name: 記録を保存
         if: success()
-        run: scripts/save_state.sh "Threadsの反応を更新" state/insights.json
+        run: scripts/save_state.sh "Threadsの反応を更新" state/insights.json state/travel_insights.json

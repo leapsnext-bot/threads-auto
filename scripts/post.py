@@ -215,6 +215,14 @@ def main():
     else:
         media_id = publish_threads(text) if PLATFORM == "threads" else x_publish(text)
         append_state(row, media_id)
+        # 投稿のすぐ下に、自分でLINEなどの案内を返信する（SELF_REPLY が設定されているアカウントだけ）
+        self_reply = os.environ.get("SELF_REPLY", "").strip()
+        if self_reply and PLATFORM == "threads":
+            try:
+                threads_publish(os.environ["THREADS_TOKEN"], self_reply, reply_to_id=media_id)
+                summary("💬 投稿の下に案内の返信を付けました")
+            except RuntimeError as e:
+                summary(f"⚠️ 案内の返信は付けられませんでした（投稿はできています）: {str(e)[:200]}")
 
     left = len(remaining) - 1
     summary(f"✅ {today} {slot}：{NAME}に{number}番を投稿しました（投稿ID: {media_id}）。残り {left}本")

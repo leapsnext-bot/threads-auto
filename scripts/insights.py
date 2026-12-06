@@ -13,9 +13,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT, now_jst, summary, threads_get  # noqa: E402
 
-POSTED = os.path.join(ROOT, "state", "posted.tsv")
-POSTS_FILE = os.path.join(ROOT, "posts.txt")
-OUT = os.path.join(ROOT, "state", "insights.json")
+POSTED = os.path.join(ROOT, os.environ.get("INSIGHTS_POSTED", "state/posted.tsv"))
+OUT = os.path.join(ROOT, os.environ.get("INSIGHTS_OUT", "state/insights.json"))
 METRICS = "views,likes,replies,reposts,quotes"
 LOOKBACK = 21  # 直近7日分（1日3本）
 
