@@ -1,0 +1,65 @@
+{
+ "updatedAt": "2026-12-07T04:18:21.511788+09:00",
+ "platform": "threads",
+ "posts": [
+  {
+   "date": "2026-12-06",
+   "slot": "昼",
+   "number": 8,
+   "id": "17920883358550318",
+   "head": "マイルって、飛行機によく乗る人しか",
+   "views": 12,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-06",
+   "slot": "夜",
+   "number": 1,
+   "id": "18136516364509258",
+   "head": "ANAマイルをマリオットのポイントに替えるなら、今ちょっとええタイミングやで。",
+   "views": 0,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  }
+ ],
+ "error": null,
+ "followers": 0,
+ "totals": {
+  "views": 12,
+  "likes": 0,
+  "replies": 2,
+  "reposts": 0,
+  "quotes": 0
+ },
+ "top": [
+  {
+   "date": "2026-12-06",
+   "slot": "昼",
+   "number": 8,
+   "id": "17920883358550318",
+   "head": "マイルって、飛行機によく乗る人しか",
+   "views": 12,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-06",
+   "slot": "夜",
+   "number": 1,
+   "id": "18136516364509258",
+   "head": "ANAマイルをマリオットのポイントに替えるなら、今ちょっとええタイミングやで。",
+   "views": 0,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  }
+ ]
+}

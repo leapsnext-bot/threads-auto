@@ -1,0 +1,62 @@
+{
+ "updatedAt": "2026-12-07T04:18:22.786120+09:00",
+ "today": {
+  "threads_followers": {
+   "value": 157,
+   "vsYesterday": null,
+   "vsWeek": null
+  },
+  "threads_views7d": {
+   "value": 1471,
+   "vsYesterday": null,
+   "vsWeek": null
+  },
+  "threads_likes7d": {
+   "value": 57,
+   "vsYesterday": null,
+   "vsWeek": null
+  },
+  "threads_replies7d": {
+   "value": 13,
+   "vsYesterday": null,
+   "vsWeek": null
+  },
+  "travel_followers": {
+   "value": 0,
+   "vsYesterday": null,
+   "vsWeek": null
+  },
+  "travel_views7d": {
+   "value": 12,
+   "vsYesterday": null,
+   "vsWeek": null
+  },
+  "travel_likes7d": {
+   "value": 0,
+   "vsYesterday": null,
+   "vsWeek": null
+  },
+  "travel_replies7d": {
+   "value": 2,
+   "vsYesterday": null,
+   "vsWeek": null
+  },
+  "x_followers": {
+   "value": 17,
+   "vsYesterday": null,
+   "vsWeek": null
+  },
+  "x_posts": {
+   "value": 41,
+   "vsYesterday": null,
+   "vsWeek": null
+  }
+ },
+ "lines": [
+  "Threads（メイン）フォロワー：157",
+  "Threads（旅行）フォロワー：0",
+  "Xフォロワー：17",
+  "メイン 直近7日の表示：1,471",
+  "旅行 直近7日の表示：12"
+ ]
+}
