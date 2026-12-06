@@ -20,7 +20,11 @@ GOLD, CREAM, WHITE, INK = (240, 196, 80), (255, 246, 220), (255, 255, 255), (20,
 
 def headline(text):
     para = text.strip().split("\n\n")[0]
-    return "\n".join([l for l in para.split("\n") if l.strip()][:4])
+    body = "\n".join([l for l in para.split("\n") if l.strip()][:4])
+    if len(body) > 60:  # 長すぎる1段落目は、最初の文で切る
+        cut = max(body.rfind(c, 0, 60) for c in "。！？")
+        body = body[:cut + 1] if cut > 10 else body[:58] + "…"
+    return body
 
 
 def make(text, path):
@@ -62,6 +66,10 @@ def make(text, path):
         if not any(0 < len(l) <= 3 for l in lines):
             chosen = (fnt, lines, lh)
             break
+    if chosen is None:
+        fnt = font(44, "Bold")
+        lines = wrap(d, body, fnt, max_w)[: (bottom - top) // 66]
+        chosen = (fnt, lines, 66)
     fnt, lines, lh = chosen
     y = top + (bottom - top - lh * len(lines)) / 2
     for line in lines:
