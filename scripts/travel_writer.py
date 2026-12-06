@@ -41,7 +41,7 @@ SYSTEM = """あなたは Threads アカウント「旅行の裏技｜お得旅�
 ・やり方をすべて説明しない（くわしくは無料LINEで、という興味づけ）
 ・口調はやわらかく、関西弁が少しまざる本音のトーン。絵文字は0〜2個
 
-【出力】次のJSONだけを出力する（前後に説明を書かない）
+【出力】次のJSONだけを出力する（前後に説明を書かない。本文の中では半角の " を使わず、かぎかっこ「」を使う。改行は \\n と書く）
 {"deals": [ 7件 {"threads": "Threads用本文（150〜350文字。最後は「くわしくは無料LINEで。コメントに「裏技」と書いてね」で終える）",
                  "x": "X用本文（全角120文字以内。最後は「続きは固定ポストの無料LINEで。」）",
                  "title": "キャンペーン名", "source": "出典URL", "deadline": "YYYY-MM-DD または 常設"} ],
@@ -74,7 +74,24 @@ def ask(today):
     m = re.search(r"\{\s*\"deals\".*\}", text, re.S)
     if not m:
         raise RuntimeError(f"答えにJSONが見つかりませんでした（止まった理由: {stop}）: {text[-400:]}")
-    return json.loads(m.group(0))
+    try:
+        return json.loads(m.group(0))
+    except json.JSONDecodeError:
+        pass
+    # 形が崩れていたら、検索なしで「正しいJSONに直して」と頼む
+    r = requests.post(
+        "https://api.anthropic.com/v1/messages",
+        headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01",
+                 "content-type": "application/json"},
+        json={"model": os.environ.get("TRAVEL_MODEL", "claude-sonnet-5-5"), "max_tokens": 16000,
+              "messages": [{"role": "user", "content": "次の文章は壊れたJSONです。中身（文章）は1文字も変えずに、"
+                            "JSONとして正しい形に直したものだけを出力してください。\n\n" + m.group(0)}]},
+        timeout=600)
+    fixed = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
+    m2 = re.search(r"\{\s*\"deals\".*\}", fixed, re.S)
+    if not m2:
+        raise RuntimeError("JSONの修正に失敗しました")
+    return json.loads(m2.group(0))
 
 
 def x_len(t):
