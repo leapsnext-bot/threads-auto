@@ -50,21 +50,30 @@ SYSTEM = """あなたは Threads アカウント「旅行の裏技｜お得旅�
 
 
 def ask(today):
-    r = requests.post(
-        "https://api.anthropic.com/v1/messages",
-        headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01",
-                 "content-type": "application/json"},
-        json={"model": os.environ.get("TRAVEL_MODEL", "claude-sonnet-5-5"), "max_tokens": 8000,
-              "system": SYSTEM,
-              "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 10}],
-              "messages": [{"role": "user", "content": f"今日は{today}です。今週分の投稿を作ってください。"}]},
-        timeout=600)
-    if r.status_code != 200:
-        raise RuntimeError(f"Claudeへの問い合わせに失敗: {r.status_code} {r.text[:500]}")
-    text = "".join(b.get("text", "") for b in r.json()["content"] if b.get("type") == "text")
-    m = re.search(r"\{.*\}", text, re.S)
+    messages = [{"role": "user", "content": f"今日は{today}です。今週分の投稿を作ってください。最後に、指定のJSONだけを出力してください。"}]
+    text, stop = "", ""
+    for _ in range(6):  # 検索が長いと途中で一度止まる（pause_turn）ので、続きを頼む
+        r = requests.post(
+            "https://api.anthropic.com/v1/messages",
+            headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01",
+                     "content-type": "application/json"},
+            json={"model": os.environ.get("TRAVEL_MODEL", "claude-sonnet-5-5"), "max_tokens": 16000,
+                  "system": SYSTEM,
+                  "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 10}],
+                  "messages": messages},
+            timeout=900)
+        if r.status_code != 200:
+            raise RuntimeError(f"Claudeへの問い合わせに失敗: {r.status_code} {r.text[:500]}")
+        res = r.json()
+        stop = res.get("stop_reason")
+        text = "".join(b.get("text", "") for b in res["content"] if b.get("type") == "text")
+        if stop == "pause_turn":
+            messages.append({"role": "assistant", "content": res["content"]})
+            continue
+        break
+    m = re.search(r"\{\s*\"deals\".*\}", text, re.S)
     if not m:
-        raise RuntimeError("答えにJSONが見つかりませんでした")
+        raise RuntimeError(f"答えにJSONが見つかりませんでした（止まった理由: {stop}）: {text[-400:]}")
     return json.loads(m.group(0))
 
 
