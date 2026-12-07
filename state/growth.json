@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T04:18:22.786120+09:00",
+ "updatedAt": "2026-12-07T11:02:55.319174+09:00",
  "today": {
   "threads_followers": {
    "value": 157,
@@ -7,7 +7,7 @@
    "vsWeek": null
   },
   "threads_views7d": {
-   "value": 1471,
+   "value": 1484,
    "vsYesterday": null,
    "vsWeek": null
   },
@@ -37,7 +37,7 @@
    "vsWeek": null
   },
   "travel_replies7d": {
-   "value": 2,
+   "value": 3,
    "vsYesterday": null,
    "vsWeek": null
   },
@@ -47,7 +47,7 @@
    "vsWeek": null
   },
   "x_posts": {
-   "value": 41,
+   "value": 42,
    "vsYesterday": null,
    "vsWeek": null
   }
@@ -56,7 +56,7 @@
   "Threads（メイン）フォロワー：157",
   "Threads（旅行）フォロワー：0",
   "Xフォロワー：17",
-  "メイン 直近7日の表示：1,471",
+  "メイン 直近7日の表示：1,484",
   "旅行 直近7日の表示：12"
  ]
 }
