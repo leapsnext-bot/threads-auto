@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T11:02:54.148881+09:00",
+ "updatedAt": "2026-12-08T15:53:51.504680+09:00",
  "platform": "threads",
  "posts": [
   {
@@ -37,6 +37,54 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0
+  },
+  {
+   "date": "2026-12-07",
+   "slot": "昼",
+   "number": 17,
+   "id": "18136280758692552",
+   "head": "子どもが大きくなる前に、",
+   "views": 0,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-07",
+   "slot": "夜",
+   "number": 2,
+   "id": "18094221476257480",
+   "head": "Pontaポイント、持ったまま放置してへん？",
+   "views": 0,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-08",
+   "slot": "朝",
+   "number": 18,
+   "id": "18136108759751542",
+   "head": "「マイルを貯めるには、カードでたくさん買い物しないと」",
+   "views": 0,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-08",
+   "slot": "昼",
+   "number": 19,
+   "id": "18028599548926140",
+   "head": "旅行好きな人ほど、損してることがある。",
+   "views": 0,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
   }
  ],
  "error": null,
@@ -44,7 +92,7 @@
  "totals": {
   "views": 12,
   "likes": 0,
-  "replies": 3,
+  "replies": 7,
   "reposts": 0,
   "quotes": 0
  },
