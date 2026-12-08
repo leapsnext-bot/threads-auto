@@ -23,7 +23,7 @@ def headline(text):
     return "\n".join(lines[:3])
 
 
-def make(text, path):
+def make(text, path, kind="ai"):
     from PIL import Image, ImageDraw
     img = Image.new("RGB", (W, H))
     d = ImageDraw.Draw(img)
@@ -40,10 +40,13 @@ def make(text, path):
     d.rectangle([54, 54, W - 54, H - 54], outline=(120, 100, 60), width=1)
 
     lab = font(40, "Bold")
-    label = "AI司令室"
+    label, s, cta = {
+        "ai": ("AI司令室", "NEXT.・REN・BUSHIN　AIの部下3人の話", "AIで時間をつくって、人に会いに行く。"),
+        "goen": ("笑縁LIVE", "オンライン交流会・参加無料", "コメントに「ご縁」で案内が届きます"),
+        "shikumi": ("LEAPS KINGDOM.", "AIと人で、仕組みをつくる", "コメントに「仕組み」で案内が届きます"),
+    }[kind]
     d.text(((W - d.textlength(label, font=lab)) / 2, 105), label, font=lab, fill=GOLD)
     sub = font(28, "Medium")
-    s = "NEXT.・REN・BUSHIN　AIの部下3人の話"
     d.text(((W - d.textlength(s, font=sub)) / 2, 165), s, font=sub, fill=CYAN)
     d.line([(W / 2 - 60, 220), (W / 2 + 60, 220)], fill=GOLD, width=2)
 
@@ -68,7 +71,7 @@ def make(text, path):
         y += lh
 
     tag = font(30, "Medium")
-    t = "AIで時間をつくって、人に会いに行く。"
+    t = cta
     d.text(((W - d.textlength(t, font=tag)) / 2, H - 215), t, font=tag, fill=WHITE)
     foot = font(28, "Medium")
     sig = "あらいたかひで｜LEAPS KINGDOM.運営"
@@ -84,7 +87,13 @@ def main():
     made = 0
     for raw in post.load_posts():
         text, want = post.split_slot(raw)
-        if want != "朝":
+        if "コメントに「ご縁」" in text:
+            kind = "goen"
+        elif "コメントに「仕組み」" in text:
+            kind = "shikumi"
+        elif want == "朝":
+            kind = "ai"
+        else:
             continue
         pid = post.post_id(text)
         if pid in done:
@@ -92,7 +101,7 @@ def main():
         path = os.path.join(CARD_DIR, f"{pid}.png")
         if os.path.exists(path) and not force:
             continue
-        make(text, path)
+        make(text, path, kind)
         made += 1
         print("作成:", path, "／", text.splitlines()[0])
     print(f"{made}枚作りました")
