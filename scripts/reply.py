@@ -26,12 +26,12 @@ from common import ROOT, ask_claude, notify_owner, now_jst, summary, threads_get
 
 STATE_FILE = os.path.join(ROOT, "state", "reply_state.json")
 LIVE_URL = "https://live.leaps-kingdom.com/"
-GOEN_LINE_URL = os.environ.get("GOEN_LINE_URL", "").strip() or "https://lin.ee/dr2Go4L"
+GOEN_LINE_URL = os.environ.get("KINGDOM_LINE_URL", "").strip() or "https://ng7xyp0e.autosns.app/line"
 GOEN_TAG = "#ご縁シェア"
 GOEN_REPLIES = [
-    "ご応募ありがとうございます！こちらのLINEから「探している人」を教えてください👉 {url}\n内容を確認して、ご縁シェアで紹介させてもらいますね。",
-    "ありがとうございます！LINEで「こんな人を探してます」を送ってもらえたら、確認して紹介しますね👉 {url}",
-    "うれしいです！応募はこちらのLINEからお願いします👉 {url}\n人としてのご縁、しっかり届けます。",
+    "ありがとうございます！こちらのLINEを追加して「{word}」と送ってね👉 {url}",
+    "うれしいです！LINEを追加して「{word}」と送ってもらえたら、案内が届きます👉 {url}",
+    "コメントありがとうございます！LINEを追加して「{word}」と送ってね👉 {url}",
 ]
 MAX_PER_RUN = 10
 LOOKBACK_POSTS = 15
@@ -90,13 +90,25 @@ def parse_time(s):
     return datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z")
 
 
-def goen_result(reason):
+def goen_result(reason, word="ご縁"):
     """ご縁シェア応募への返信（決まった文章＋LINEのURL）"""
     if not GOEN_LINE_URL:
         return {"category": "red", "reply": "",
                 "reason": f"ご縁シェアの応募です（{reason}）。応募用LINEのURLが未登録なので返信していません"}
     tmpl = GOEN_REPLIES[int(time.time()) % len(GOEN_REPLIES)]
-    return {"category": "goen", "reply": tmpl.format(url=GOEN_LINE_URL), "reason": reason}
+    return {"category": "goen", "reply": tmpl.format(url=GOEN_LINE_URL, word=word), "reason": reason}
+
+
+def keyword_of(comment_text):
+    """短いコメントに「仕組み」「ご縁」があれば、その言葉（LINEで送ってもらう言葉）を返す"""
+    c = (comment_text or "").strip()
+    if len(c) > 30:
+        return None
+    if "仕組み" in c:
+        return "仕組み"
+    if "ご縁" in c or "ごえん" in c:
+        return "ご縁"
+    return None
 
 
 def is_goen_entry(post_text, comment_text):
@@ -104,6 +116,9 @@ def is_goen_entry(post_text, comment_text):
 
 
 def judge(post_text, comment_text):
+    kw = keyword_of(comment_text)
+    if kw:
+        return goen_result(f"コメントに「{kw}」", word=kw)
     if is_goen_entry(post_text, comment_text):
         return goen_result("#ご縁シェア の投稿に「ご縁」とコメント")
     user = f"【元の投稿】\n{post_text[:400]}\n\n【ついたコメント】\n{comment_text[:500]}"
