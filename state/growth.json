@@ -1,19 +1,19 @@
 {
- "updatedAt": "2026-12-08T15:53:54.802734+09:00",
+ "updatedAt": "2026-12-09T14:00:44.382868+09:00",
  "today": {
   "threads_followers": {
-   "value": 157,
-   "vsYesterday": 0,
+   "value": 156,
+   "vsYesterday": -1,
    "vsWeek": null
   },
   "threads_views7d": {
-   "value": 1458,
-   "vsYesterday": -26,
+   "value": 1451,
+   "vsYesterday": -7,
    "vsWeek": null
   },
   "threads_likes7d": {
-   "value": 45,
-   "vsYesterday": -12,
+   "value": 43,
+   "vsYesterday": -2,
    "vsWeek": null
   },
   "threads_replies7d": {
@@ -27,8 +27,8 @@
    "vsWeek": null
   },
   "travel_views7d": {
-   "value": 12,
-   "vsYesterday": 0,
+   "value": 50,
+   "vsYesterday": 38,
    "vsWeek": null
   },
   "travel_likes7d": {
@@ -37,26 +37,26 @@
    "vsWeek": null
   },
   "travel_replies7d": {
-   "value": 7,
-   "vsYesterday": 4,
+   "value": 9,
+   "vsYesterday": 2,
    "vsWeek": null
   },
   "x_followers": {
    "value": 18,
-   "vsYesterday": 1,
+   "vsYesterday": 0,
    "vsWeek": null
   },
   "x_posts": {
-   "value": 46,
-   "vsYesterday": 4,
+   "value": 49,
+   "vsYesterday": 3,
    "vsWeek": null
   }
  },
  "lines": [
-  "Threads（メイン）フォロワー：157（前日比 +0）",
+  "Threads（メイン）フォロワー：156（前日比 -1）",
   "Threads（旅行）フォロワー：0（前日比 +0）",
-  "Xフォロワー：18（前日比 +1）",
-  "メイン 直近7日の表示：1,458（前日比 -26）",
-  "旅行 直近7日の表示：12（前日比 +0）"
+  "Xフォロワー：18（前日比 +0）",
+  "メイン 直近7日の表示：1,451（前日比 -7）",
+  "旅行 直近7日の表示：50（前日比 +38）"
  ]
 }
