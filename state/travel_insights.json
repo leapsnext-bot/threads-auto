@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T14:00:41.602238+09:00",
+ "updatedAt": "2026-12-10T18:00:07.712237+09:00",
  "platform": "threads",
  "posts": [
   {
@@ -92,7 +92,7 @@
    "number": 3,
    "id": "17897751873437622",
    "head": "冬から春の宿、もう押さえた？",
-   "views": 15,
+   "views": 16,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -104,6 +104,30 @@
    "number": 20,
    "id": "18151364917601230",
    "head": "新幹線、毎回いつもの方法で切符を買ってませんか？",
+   "views": 1,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-09",
+   "slot": "夜",
+   "number": 4,
+   "id": "18109850870459996",
+   "head": "ANAマイルの使い道、航空券だけやないんよね。",
+   "views": 4,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-10",
+   "slot": "昼",
+   "number": 21,
+   "id": "18104594084538495",
+   "head": "旅行代が今より安くなったら、",
    "views": 0,
    "likes": 0,
    "replies": 1,
@@ -112,11 +136,11 @@
   }
  ],
  "error": null,
- "followers": 0,
+ "followers": 3,
  "totals": {
-  "views": 50,
+  "views": 56,
   "likes": 0,
-  "replies": 9,
+  "replies": 11,
   "reposts": 0,
   "quotes": 0
  },
@@ -127,7 +151,7 @@
    "number": 3,
    "id": "17897751873437622",
    "head": "冬から春の宿、もう押さえた？",
-   "views": 15,
+   "views": 16,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
