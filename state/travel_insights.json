@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10T18:00:07.712237+09:00",
+ "updatedAt": "2026-12-11T19:36:51.551863+09:00",
  "platform": "threads",
  "posts": [
   {
@@ -128,7 +128,43 @@
    "number": 21,
    "id": "18104594084538495",
    "head": "旅行代が今より安くなったら、",
-   "views": 0,
+   "views": 1,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-10",
+   "slot": "夜",
+   "number": 5,
+   "id": "18023491451739354",
+   "head": "Amexのポイント、マイルに替えるタイミング考えてる？",
+   "views": 3,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-11",
+   "slot": "朝",
+   "number": 22,
+   "id": "18113754026290060",
+   "head": "ポイント、なんとなく貯まったまま放置してませんか？",
+   "views": 1,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-11",
+   "slot": "昼",
+   "number": 23,
+   "id": "17969132259233639",
+   "head": "ホテルの予約、いつも同じサイトからしてませんか？",
+   "views": 3,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -138,9 +174,9 @@
  "error": null,
  "followers": 3,
  "totals": {
-  "views": 56,
+  "views": 64,
   "likes": 0,
-  "replies": 11,
+  "replies": 14,
   "reposts": 0,
   "quotes": 0
  },
