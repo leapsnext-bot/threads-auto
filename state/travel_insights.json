@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11T19:36:51.551863+09:00",
+ "updatedAt": "2026-12-12T19:44:04.116322+09:00",
  "platform": "threads",
  "posts": [
   {
@@ -32,7 +32,7 @@
    "number": 9,
    "id": "18647152126012108",
    "head": "旅行が高いんじゃなくて、",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -140,7 +140,7 @@
    "number": 5,
    "id": "18023491451739354",
    "head": "Amexのポイント、マイルに替えるタイミング考えてる？",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -169,18 +169,66 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0
+  },
+  {
+   "date": "2026-12-11",
+   "slot": "夜",
+   "number": 6,
+   "id": "17958360822279233",
+   "head": "海外旅行の支払い、なんとなく決めてへん？",
+   "views": 5,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-12",
+   "slot": "朝",
+   "number": 24,
+   "id": "18122980301276636",
+   "head": "お得に旅行するのに、特別な知識はいらない。",
+   "views": 0,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-12",
+   "slot": "昼",
+   "number": 25,
+   "id": "17916019299569515",
+   "head": "家族4人の旅行。",
+   "views": 1,
+   "likes": 1,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
   }
  ],
  "error": null,
  "followers": 3,
  "totals": {
-  "views": 64,
-  "likes": 0,
-  "replies": 14,
+  "views": 72,
+  "likes": 1,
+  "replies": 17,
   "reposts": 0,
   "quotes": 0
  },
  "top": [
+  {
+   "date": "2026-12-12",
+   "slot": "昼",
+   "number": 25,
+   "id": "17916019299569515",
+   "head": "家族4人の旅行。",
+   "views": 1,
+   "likes": 1,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
   {
    "date": "2026-12-08",
    "slot": "夜",
@@ -200,18 +248,6 @@
    "id": "17920883358550318",
    "head": "マイルって、飛行機によく乗る人しか",
    "views": 14,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-08",
-   "slot": "昼",
-   "number": 19,
-   "id": "18028599548926140",
-   "head": "旅行好きな人ほど、損してることがある。",
-   "views": 6,
    "likes": 0,
    "replies": 1,
    "reposts": 0,

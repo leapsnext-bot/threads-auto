@@ -1,43 +1,7 @@
 {
- "updatedAt": "2026-12-11T19:36:42.881857+09:00",
+ "updatedAt": "2026-12-12T19:43:55.646417+09:00",
  "platform": "threads",
  "posts": [
-  {
-   "date": "2026-12-04",
-   "slot": "昼",
-   "number": 25,
-   "id": "17958868425298343",
-   "head": "今夜、誰かと話したい気分の人へ。",
-   "views": 19,
-   "likes": 3,
-   "replies": 0,
-   "reposts": 1,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-04",
-   "slot": "夜",
-   "number": 26,
-   "id": "18156730777544429",
-   "head": "2020年、コロナで破産しかけた。",
-   "views": 26,
-   "likes": 3,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-05",
-   "slot": "朝",
-   "number": 27,
-   "id": "17980230876151063",
-   "head": "3つのAIを使い分けてる理由。",
-   "views": 118,
-   "likes": 2,
-   "replies": 4,
-   "reposts": 2,
-   "quotes": 0
-  },
   {
    "date": "2026-12-05",
    "slot": "昼",
@@ -200,8 +164,8 @@
    "number": 45,
    "id": "18114535607631164",
    "head": "はじめての人ばかりの場所って、緊張しますよね。",
-   "views": 28,
-   "likes": 2,
+   "views": 30,
+   "likes": 3,
    "replies": 0,
    "reposts": 0,
    "quotes": 0
@@ -224,8 +188,8 @@
    "number": 40,
    "id": "17875477623648827",
    "head": "AIに仕事を任せて、空いた時間。",
-   "views": 21,
-   "likes": 3,
+   "views": 23,
+   "likes": 2,
    "replies": 0,
    "reposts": 0,
    "quotes": 0
@@ -236,10 +200,10 @@
    "number": 49,
    "id": "18132963859887033",
    "head": "「忙しくて時間がない」は、",
-   "views": 73,
-   "likes": 0,
+   "views": 80,
+   "likes": 3,
    "replies": 0,
-   "reposts": 0,
+   "reposts": 1,
    "quotes": 0
   },
   {
@@ -248,7 +212,43 @@
    "number": 43,
    "id": "17921302035548758",
    "head": "AIで仕事を減らしたら、",
-   "views": 10,
+   "views": 16,
+   "likes": 2,
+   "replies": 0,
+   "reposts": 1,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-12",
+   "slot": "朝",
+   "number": 44,
+   "id": "18031679969924052",
+   "head": "AIに最初に任せるなら、何がいい？",
+   "views": 11,
+   "likes": 2,
+   "replies": 2,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-12",
+   "slot": "昼",
+   "number": 53,
+   "id": "17936100120439412",
+   "head": "人生がしんどい時期、",
+   "views": 176,
+   "likes": 2,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-12",
+   "slot": "夜",
+   "number": 46,
+   "id": "18116355074187640",
+   "head": "仕組みって、ひとりで作るとしんどい。",
+   "views": 2,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -256,25 +256,25 @@
   }
  ],
  "error": null,
- "followers": 156,
+ "followers": 157,
  "totals": {
-  "views": 1077,
-  "likes": 32,
-  "replies": 6,
-  "reposts": 3,
+  "views": 1120,
+  "likes": 33,
+  "replies": 4,
+  "reposts": 2,
   "quotes": 0
  },
  "top": [
   {
-   "date": "2026-12-05",
-   "slot": "朝",
-   "number": 27,
-   "id": "17980230876151063",
-   "head": "3つのAIを使い分けてる理由。",
-   "views": 118,
-   "likes": 2,
-   "replies": 4,
-   "reposts": 2,
+   "date": "2026-12-11",
+   "slot": "昼",
+   "number": 49,
+   "id": "18132963859887033",
+   "head": "「忙しくて時間がない」は、",
+   "views": 80,
+   "likes": 3,
+   "replies": 0,
+   "reposts": 1,
    "quotes": 0
   },
   {
@@ -290,15 +290,15 @@
    "quotes": 0
   },
   {
-   "date": "2026-12-04",
-   "slot": "昼",
-   "number": 25,
-   "id": "17958868425298343",
-   "head": "今夜、誰かと話したい気分の人へ。",
-   "views": 19,
-   "likes": 3,
-   "replies": 0,
-   "reposts": 1,
+   "date": "2026-12-12",
+   "slot": "朝",
+   "number": 44,
+   "id": "18031679969924052",
+   "head": "AIに最初に任せるなら、何がいい？",
+   "views": 11,
+   "likes": 2,
+   "replies": 2,
+   "reposts": 0,
    "quotes": 0
   }
  ]
