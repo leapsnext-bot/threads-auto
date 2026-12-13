@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T19:44:04.116322+09:00",
+ "updatedAt": "2026-12-13T17:52:37.853177+09:00",
  "platform": "threads",
  "posts": [
   {
@@ -205,14 +205,50 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0
+  },
+  {
+   "date": "2026-12-12",
+   "slot": "夜",
+   "number": 7,
+   "id": "17883439455633216",
+   "head": "空港のお土産、ついでにマイルのチャンスもあるで。",
+   "views": 7,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-13",
+   "slot": "朝",
+   "number": 26,
+   "id": "17921385759264910",
+   "head": "「マイル」と「ポイント」。",
+   "views": 0,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-13",
+   "slot": "昼",
+   "number": 27,
+   "id": "18138030916666454",
+   "head": "旅行の予定を立てるとき、",
+   "views": 0,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
   }
  ],
  "error": null,
  "followers": 3,
  "totals": {
-  "views": 72,
+  "views": 79,
   "likes": 1,
-  "replies": 17,
+  "replies": 20,
   "reposts": 0,
   "quotes": 0
  },
