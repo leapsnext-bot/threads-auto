@@ -39,9 +39,14 @@ def threads_get(path, token, **params):
     return r.json()
 
 
-def threads_publish(token, text, reply_to_id=None, image_url=None):
-    """Threadsに投稿する（返信・画像にも対応）。投稿IDを返す"""
+def threads_publish(token, text, reply_to_id=None, image_url=None, topic_tag=None):
+    """Threadsに投稿する（返信・画像・トピックタグにも対応）。投稿IDを返す
+
+    topic_tag を付けて下書きが作れなかったときは、タグなしでもう一度作る（投稿を止めないため）
+    """
     data = {"text": text, "access_token": token}
+    if topic_tag:
+        data["topic_tag"] = topic_tag
     if image_url:
         data.update(media_type="IMAGE", image_url=image_url)
     else:
@@ -49,6 +54,10 @@ def threads_publish(token, text, reply_to_id=None, image_url=None):
     if reply_to_id:
         data["reply_to_id"] = reply_to_id
     r = requests.post(f"{THREADS_API}/me/threads", data=data, timeout=60)
+    if r.status_code != 200 and topic_tag:
+        summary(f"⚠️ トピックタグ「{topic_tag}」付きで作れなかったので、タグなしで投稿します: {r.status_code} {r.text[:200]}")
+        data.pop("topic_tag", None)
+        r = requests.post(f"{THREADS_API}/me/threads", data=data, timeout=60)
     if r.status_code != 200:
         raise RuntimeError(f"下書きの作成に失敗: {r.status_code} {r.text}")
     creation_id = r.json()["id"]

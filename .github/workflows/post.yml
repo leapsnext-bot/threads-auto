@@ -36,6 +36,7 @@ jobs:
       - name: 投稿する
         env:
           PLATFORM: threads
+          TOPIC_TAGS: "朝=AI活用,昼=人脈づくり,夜=ひとり起業"
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'お試し' && '1' || '0' }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}

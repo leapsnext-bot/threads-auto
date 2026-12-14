@@ -142,17 +142,26 @@ def card_url(text):
     return f"https://raw.githubusercontent.com/{repo}/main/images/cards/{post_id(text)}.png"
 
 
-def publish_threads(text):
+def topic_tag_for(slot):
+    """TOPIC_TAGS（例：朝=AI活用,昼=人脈づくり,夜=ひとり起業）から、その時間帯のトピックタグを返す"""
+    for part in os.environ.get("TOPIC_TAGS", "").split(","):
+        key, _, tag = part.partition("=")
+        if key.strip() == slot and tag.strip():
+            return tag.strip()
+    return None
+
+
+def publish_threads(text, tag=None):
     token = os.environ["THREADS_TOKEN"]
     url = card_url(text)
     if url:
         try:
-            return threads_publish(token, text, image_url=url)
+            return threads_publish(token, text, image_url=url, topic_tag=tag)
         except RuntimeError as e:
             if "下書きの作成に失敗" not in str(e):
                 raise
             summary(f"⚠️ 画像付きの投稿ができなかったので、文字だけで投稿します（{e}）")
-    return threads_publish(token, text)
+    return threads_publish(token, text, topic_tag=tag)
 
 
 def main():
@@ -213,7 +222,7 @@ def main():
     if campaign:
         media_id = publish_media(text, campaign, images, row)
     else:
-        media_id = publish_threads(text) if PLATFORM == "threads" else x_publish(text)
+        media_id = publish_threads(text, topic_tag_for(slot)) if PLATFORM == "threads" else x_publish(text)
         append_state(row, media_id)
         # 投稿のすぐ下に、自分でLINEなどの案内を返信する（SELF_REPLY が設定されているアカウントだけ）
         self_reply = os.environ.get("SELF_REPLY", "").strip()
