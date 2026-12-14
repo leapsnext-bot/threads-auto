@@ -16,3 +16,12 @@
 - 冬の海外、ぜーんぶJAL Pay！マイルUPキャンペーン（期限：2027-01-15）https://www.jal.co.jp/jp/ja/jmb/jalpay/pay/campaign/2612-abroad/
 - ANA FESTA 抽選で50万マイル山分けキャンペーン（期限：2027-01-17）https://www.ana.co.jp/ja/jp/mycampaign/
 - ANA Mall トラベルグッズ3倍マイルキャンペーン2026冬（期限：2026-12-21）https://www.ana.co.jp/ja/jp/mycampaign/
+
+## 2026-12-14 に調べたお得情報
+- ANA Marriott Bonvoy ポイント交換20％増量キャンペーン（期限：2027-01-31）https://www.poitan.jp/archives/197069
+- 冬の海外、ぜーんぶJAL Pay！マイルUpキャンペーン（期限：2027-01-15）https://www.jal.co.jp/jp/ja/jmb/jalpay/pay/campaign/2612-abroad/
+- Pontaポイント→JALマイル 25％レートアップ（期限：2026-12-31）https://www.shikode.com/points-miles/ponta-jal202611/
+- 永久不滅ポイント→JALマイル 20％レートアップキャンペーン（期限：2026-12-31）https://www.jal.co.jp/jp/ja/121campaign/2026/credit-saison/
+- 新幹線eチケット（JRE POINT特典）35％OFF特別レート（期限：2027-01-31）https://www.eki-net.com/top/point/
+- 楽天トラベル スーパーSALE（2026年12月）（期限：2026-12-28）https://tabip.tokyo/rakuten-travel-coupon/
+- Yahoo!トラベル 超PayPay祭（期限：2027-01-01）https://travel.yahoo.co.jp/campaign/
