@@ -1,31 +1,7 @@
 {
- "updatedAt": "2026-12-13T17:52:37.853177+09:00",
+ "updatedAt": "2026-12-14T18:09:05.280956+09:00",
  "platform": "threads",
  "posts": [
-  {
-   "date": "2026-12-06",
-   "slot": "昼",
-   "number": 8,
-   "id": "17920883358550318",
-   "head": "マイルって、飛行機によく乗る人しか",
-   "views": 14,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-06",
-   "slot": "夜",
-   "number": 1,
-   "id": "18136516364509258",
-   "head": "ANAマイルをマリオットのポイントに替えるなら、今ちょっとええタイミングやで。",
-   "views": 3,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
   {
    "date": "2026-12-07",
    "slot": "朝",
@@ -212,7 +188,7 @@
    "number": 7,
    "id": "17883439455633216",
    "head": "空港のお土産、ついでにマイルのチャンスもあるで。",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -241,14 +217,50 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0
+  },
+  {
+   "date": "2026-12-13",
+   "slot": "夜",
+   "number": 8,
+   "id": "18105744233531406",
+   "head": "旅行グッズ、買う前にひと呼吸やで。",
+   "views": 4,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-14",
+   "slot": "朝",
+   "number": 28,
+   "id": "17936197431425915",
+   "head": "節約って、我慢することだと思ってた。",
+   "views": 3,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-14",
+   "slot": "昼",
+   "number": 29,
+   "id": "18379711396245499",
+   "head": "飛行機に乗る回数が少なくても、",
+   "views": 0,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
   }
  ],
  "error": null,
  "followers": 3,
  "totals": {
-  "views": 79,
+  "views": 70,
   "likes": 1,
-  "replies": 20,
+  "replies": 21,
   "reposts": 0,
   "quotes": 0
  },
@@ -278,12 +290,12 @@
    "quotes": 0
   },
   {
-   "date": "2026-12-06",
-   "slot": "昼",
-   "number": 8,
-   "id": "17920883358550318",
-   "head": "マイルって、飛行機によく乗る人しか",
-   "views": 14,
+   "date": "2026-12-12",
+   "slot": "夜",
+   "number": 7,
+   "id": "17883439455633216",
+   "head": "空港のお土産、ついでにマイルのチャンスもあるで。",
+   "views": 8,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
