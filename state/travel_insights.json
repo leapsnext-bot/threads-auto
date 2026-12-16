@@ -1,31 +1,7 @@
 {
- "updatedAt": "2026-12-16T00:06:42.980132+09:00",
+ "updatedAt": "2026-12-16T18:20:24.201089+09:00",
  "platform": "threads",
  "posts": [
-  {
-   "date": "2026-12-08",
-   "slot": "朝",
-   "number": 18,
-   "id": "18136108759751542",
-   "head": "「マイルを貯めるには、カードでたくさん買い物しないと」",
-   "views": 3,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-08",
-   "slot": "昼",
-   "number": 19,
-   "id": "18028599548926140",
-   "head": "旅行好きな人ほど、損してることがある。",
-   "views": 6,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
   {
    "date": "2026-12-08",
    "slot": "夜",
@@ -80,7 +56,7 @@
    "number": 5,
    "id": "18023491451739354",
    "head": "Amexのポイント、マイルに替えるタイミング考えてる？",
-   "views": 4,
+   "views": 5,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -248,7 +224,31 @@
    "number": 10,
    "id": "18094913480247874",
    "head": "年末年始に海外へ行く人、支払い方でマイルの入り方が変わるって知ってた？JAL P",
-   "views": 6,
+   "views": 7,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-16",
+   "slot": "朝",
+   "number": 38,
+   "id": "18155189758477291",
+   "head": "旅行好きの間では当たり前なのに、",
+   "views": 1,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-16",
+   "slot": "昼",
+   "number": 39,
+   "id": "18083014664777698",
+   "head": "新幹線、飛行機、ホテル。",
+   "views": 7,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -258,7 +258,7 @@
  "error": null,
  "followers": 3,
  "totals": {
-  "views": 81,
+  "views": 82,
   "likes": 1,
   "replies": 21,
   "reposts": 0,

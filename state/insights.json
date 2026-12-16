@@ -1,31 +1,7 @@
 {
- "updatedAt": "2026-12-16T00:06:34.316754+09:00",
+ "updatedAt": "2026-12-16T18:20:19.214927+09:00",
  "platform": "threads",
  "posts": [
-  {
-   "date": "2026-12-07",
-   "slot": "夜",
-   "number": 35,
-   "id": "17915167347584970",
-   "head": "この5年で、約1.5万人と1対1で会ってきた。",
-   "views": 60,
-   "likes": 0,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-08",
-   "slot": "昼",
-   "number": 37,
-   "id": "18199068295393527",
-   "head": "ひとりで稼ぐより、",
-   "views": 208,
-   "likes": 1,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
   {
    "date": "2026-12-08",
    "slot": "夜",
@@ -224,8 +200,8 @@
    "number": 50,
    "id": "18183153640445075",
    "head": "交流会が苦手な人へ。",
-   "views": 33,
-   "likes": 0,
+   "views": 37,
+   "likes": 1,
    "replies": 0,
    "reposts": 0,
    "quotes": 0
@@ -236,7 +212,7 @@
    "number": 52,
    "id": "18660573226012122",
    "head": "AIにうまく頼むコツは、",
-   "views": 25,
+   "views": 36,
    "likes": 1,
    "replies": 0,
    "reposts": 0,
@@ -248,17 +224,41 @@
    "number": 51,
    "id": "17923556664463824",
    "head": "自分にとっては「普通」のことが、",
-   "views": 12,
+   "views": 16,
    "likes": 1,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-16",
+   "slot": "朝",
+   "number": 56,
+   "id": "18156658045560145",
+   "head": "毎朝、AIが僕の代わりに書いてくれてるもの。",
+   "views": 17,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-16",
+   "slot": "昼",
+   "number": 65,
+   "id": "18061147619653775",
+   "head": "発信のネタに困ったら、",
+   "views": 67,
+   "likes": 0,
    "replies": 0,
    "reposts": 0,
    "quotes": 0
   }
  ],
  "error": null,
- "followers": 162,
+ "followers": 161,
  "totals": {
-  "views": 1224,
+  "views": 1059,
   "likes": 33,
   "replies": 5,
   "reposts": 2,

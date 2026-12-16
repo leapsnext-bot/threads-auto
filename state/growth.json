@@ -1,15 +1,15 @@
 {
- "updatedAt": "2026-12-16T00:06:52.048409+09:00",
+ "updatedAt": "2026-12-16T18:20:28.247430+09:00",
  "today": {
   "threads_followers": {
-   "value": 162,
-   "vsYesterday": 1,
-   "vsWeek": 5
+   "value": 161,
+   "vsYesterday": 0,
+   "vsWeek": 4
   },
   "threads_views7d": {
-   "value": 1224,
-   "vsYesterday": 15,
-   "vsWeek": -234
+   "value": 1059,
+   "vsYesterday": -150,
+   "vsWeek": -399
   },
   "threads_likes7d": {
    "value": 33,
@@ -27,9 +27,9 @@
    "vsWeek": 3
   },
   "travel_views7d": {
-   "value": 81,
-   "vsYesterday": 11,
-   "vsWeek": 69
+   "value": 82,
+   "vsYesterday": 12,
+   "vsWeek": 70
   },
   "travel_likes7d": {
    "value": 1,
@@ -47,16 +47,16 @@
    "vsWeek": 1
   },
   "x_posts": {
-   "value": 68,
-   "vsYesterday": 3,
-   "vsWeek": 22
+   "value": 70,
+   "vsYesterday": 5,
+   "vsWeek": 24
   }
  },
  "lines": [
-  "Threads（メイン）フォロワー：162（前日比 +1・7日前比 +5）",
+  "Threads（メイン）フォロワー：161（前日比 +0・7日前比 +4）",
   "Threads（旅行）フォロワー：3（前日比 +0・7日前比 +3）",
   "Xフォロワー：19（前日比 +0・7日前比 +1）",
-  "メイン 直近7日の表示：1,224（前日比 +15・7日前比 -234）",
-  "旅行 直近7日の表示：81（前日比 +11・7日前比 +69）"
+  "メイン 直近7日の表示：1,059（前日比 -150・7日前比 -399）",
+  "旅行 直近7日の表示：82（前日比 +12・7日前比 +70）"
  ]
 }
