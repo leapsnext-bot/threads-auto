@@ -1,0 +1,45 @@
+name: Claude authentication check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  verify:
+    if: github.repository == 'leapsnext-bot/threads-auto' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install requests
+      - name: Verify identity and Claude responses without social credentials
+        env:
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+        working-directory: scripts
+        run: |
+          python - <<'PY'
+          import base64, json, os, requests
+          import claude_auth
+          result = requests.get(os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"],
+              params={"audience":"https://api.anthropic.com"},
+              headers={"Authorization":"Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]},
+              timeout=15, allow_redirects=False)
+          assert result.status_code == 200
+          claims = json.loads(base64.urlsafe_b64decode(result.json()["value"].split(".")[1] + "==="))
+          assert claims["repository"] == "leapsnext-bot/threads-auto"
+          assert claims["repository_id"] == "1470943627"
+          assert claims["ref"] == "refs/heads/main"
+          print("Verified GitHub claims:", claims["sub"])
+          if not claude_auth.configured():
+              raise SystemExit("Claude federation is not configured")
+          for model in ("claude-haiku-5-5", "claude-sonnet-5-5"):
+              r = requests.post("https://api.anthropic.com/v1/messages",
+                  headers={**claude_auth.headers(), "anthropic-version":"2023-06-01"},
+                  json={"model":model,"max_tokens":32,"messages":[{"role":"user","content":"Reply OK only"}]},
+                  timeout=45, allow_redirects=False)
+              print(model, r.status_code)
+              assert r.status_code == 200 and any(t.get("text","").strip() for t in r.json()["content"])
+          PY
