@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  id-token: write
   contents: write
 
 concurrency:
@@ -14,6 +15,7 @@ concurrency:
 
 jobs:
   write:
+    if: github.repository == 'leapsnext-bot/threads-auto' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +27,8 @@ jobs:
           sudo apt-get install -y -q fonts-noto-cjk >/dev/null
       - name: 最新のお得情報を調べて投稿を作る
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
         run: python scripts/travel_writer.py
       - name: カード画像を作る
         run: python scripts/travel_cards.py

@@ -11,11 +11,12 @@
 
 最初の1回目は「今」を基準日として記録するだけで、過去のコメントには返信しない。
 
-環境変数: THREADS_TOKEN, ANTHROPIC_API_KEY, DRY_RUN=1（返信せず判定結果だけ表示）
+環境変数: THREADS_TOKEN, Claude認証（OIDC または ANTHROPIC_API_KEY）, DRY_RUN=1（返信せず判定結果だけ表示）
           GOEN_LINE_URL … ご縁シェア応募用のLINE登録URL（GitHubの Variables に登録。未登録の間は返信せず通知だけ）
 """
 import json
 import os
+import claude_auth
 import re
 import sys
 import time
@@ -151,7 +152,7 @@ def judge(post_text, comment_text):
 def main():
     dry = os.environ.get("DRY_RUN") == "1"
     token = os.environ.get("THREADS_TOKEN")
-    if not token or not os.environ.get("ANTHROPIC_API_KEY"):
+    if not token or not claude_auth.configured():
         summary("⏸ Threadsの鍵かClaudeの鍵がまだ登録されていないので、コメント返信はお休みしています。")
         return
 

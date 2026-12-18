@@ -5,10 +5,11 @@
    X用にも「今週のお得情報」7本（昼の枠）を作る
 3. 文字数・禁止ワード・期限・重複をチェックして、合格したものだけ投稿リストに入れる
 4. 調べた出典を state/travel_sources.md に残す
-環境変数: ANTHROPIC_API_KEY, TRAVEL_MODEL（省略時 claude-sonnet-5-5）, DRY_RUN=1
+環境変数: Claude認証（OIDC または ANTHROPIC_API_KEY）, TRAVEL_MODEL（省略時 claude-sonnet-5-5）, DRY_RUN=1
 """
 import json
 import os
+import claude_auth
 import re
 import sys
 from datetime import date, timedelta
@@ -55,7 +56,7 @@ def ask(today):
     for _ in range(6):  # 検索が長いと途中で一度止まる（pause_turn）ので、続きを頼む
         r = requests.post(
             "https://api.anthropic.com/v1/messages",
-            headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01",
+            headers={**claude_auth.headers(), "anthropic-version": "2023-06-01",
                      "content-type": "application/json"},
             json={"model": os.environ.get("TRAVEL_MODEL", "claude-sonnet-5-5"), "max_tokens": 16000,
                   "system": SYSTEM,
@@ -81,7 +82,7 @@ def ask(today):
     # 形が崩れていたら、検索なしで「正しいJSONに直して」と頼む
     r = requests.post(
         "https://api.anthropic.com/v1/messages",
-        headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01",
+        headers={**claude_auth.headers(), "anthropic-version": "2023-06-01",
                  "content-type": "application/json"},
         json={"model": os.environ.get("TRAVEL_MODEL", "claude-sonnet-5-5"), "max_tokens": 16000,
               "messages": [{"role": "user", "content": "次の文章は壊れたJSONです。中身（文章）は1文字も変えずに、"

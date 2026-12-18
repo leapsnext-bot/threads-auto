@@ -7,10 +7,11 @@
   ⚪ skip    … スパム・宣伝・関係ないもの → 何もしない
 
 最初の1回目は「今」を基準日として記録するだけで、過去のコメントには返信しない。
-環境変数: THREADS_TOKEN（旅行アカウントの鍵）, ANTHROPIC_API_KEY, DRY_RUN=1
+環境変数: THREADS_TOKEN（旅行アカウントの鍵）, Claude認証（OIDC または ANTHROPIC_API_KEY）, DRY_RUN=1
 """
 import json
 import os
+import claude_auth
 import re
 import sys
 import time
@@ -98,7 +99,7 @@ def judge(post_text, comment_text):
 def main():
     dry = os.environ.get("DRY_RUN") == "1"
     token = os.environ.get("THREADS_TOKEN")
-    if not token or not os.environ.get("ANTHROPIC_API_KEY"):
+    if not token or not claude_auth.configured():
         summary("⏸ 旅行アカウントの鍵（THREADS_TOKEN_TRAVEL）がまだ登録されていないので、コメント返信はお休みしています。")
         return
     state = load_state()

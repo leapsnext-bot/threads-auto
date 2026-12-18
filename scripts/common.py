@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import json
 import os
+import claude_auth
 import secrets
 import time
 import urllib.parse
@@ -138,7 +139,7 @@ def ask_claude(system, user, max_tokens=500):
     r = requests.post(
         "https://api.anthropic.com/v1/messages",
         headers={
-            "x-api-key": os.environ["ANTHROPIC_API_KEY"],
+            **claude_auth.headers(),
             "anthropic-version": "2023-06-01",
             "content-type": "application/json",
         },

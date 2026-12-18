@@ -6,10 +6,11 @@ Xのルール（自動返信には相手の同意が必要）に合わせて、X
 メールの「返信画面を開く」リンクを押すと、下書きが入った状態でXの返信画面が開くので、確認して送るだけ。
 
 最初の1回目は「今」を基準にするだけで、過去のリプライは対象にしない。
-環境変数: X_API_KEY / X_API_SECRET / X_ACCESS_TOKEN / X_ACCESS_SECRET, ANTHROPIC_API_KEY, DRY_RUN=1
+環境変数: X_API_KEY / X_API_SECRET / X_ACCESS_TOKEN / X_ACCESS_SECRET, Claude認証（OIDC または ANTHROPIC_API_KEY）, DRY_RUN=1
 """
 import json
 import os
+import claude_auth
 import re
 import sys
 import urllib.parse
@@ -77,8 +78,8 @@ def draft_for(text):
 
 def main():
     dry = os.environ.get("DRY_RUN") == "1"
-    keys = ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET", "ANTHROPIC_API_KEY")
-    if not all(os.environ.get(k) for k in keys):
+    keys = ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")
+    if not claude_auth.configured() or not all(os.environ.get(k) for k in keys):
         summary("⏸ XかClaudeの鍵がまだ登録されていないので、Xリプライの下書き通知はお休みしています。")
         return
 

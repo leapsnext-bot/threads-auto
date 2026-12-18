@@ -35,6 +35,14 @@ jobs:
           print("Verified GitHub claims:", claims["sub"])
           if not claude_auth.configured():
               raise SystemExit("Claude federation is not configured")
+          import time
+          from unittest.mock import patch
+          first = claude_auth.headers()
+          assert first.get("Authorization", "").startswith("Bearer ")
+          with patch.object(time, "monotonic", return_value=claude_auth._refresh_at):
+              renewed = claude_auth.headers()
+          assert renewed != first
+          print("Renewal verified with fresh GitHub identity")
           for model in ("claude-haiku-5-5", "claude-sonnet-5-5"):
               r = requests.post("https://api.anthropic.com/v1/messages",
                   headers={**claude_auth.headers(), "anthropic-version":"2023-06-01"},
