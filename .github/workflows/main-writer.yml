@@ -1,0 +1,36 @@
+name: メインの投稿を毎週作り足す
+
+on:
+  schedule:
+    - cron: "47 19 * * 0"  # 毎週月曜 日本時間 4:47ごろ
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: write
+
+concurrency:
+  group: main-writer
+  cancel-in-progress: false
+
+jobs:
+  write:
+    if: github.repository == 'leapsnext-bot/threads-auto' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install requests pillow
+          sudo apt-get install -y -q fonts-noto-cjk >/dev/null
+      - name: 反応を分析して新しい投稿を作る
+        env:
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+        run: python scripts/main_writer.py
+      - name: カード画像を作る
+        run: python scripts/ai_cards.py
+      - name: 保存
+        run: scripts/save_state.sh "メインの投稿を作り足し" posts.txt images/cards state/main_writer_notes.md
