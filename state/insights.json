@@ -1,31 +1,7 @@
 {
- "updatedAt": "2026-12-19T08:52:26.501409+09:00",
+ "updatedAt": "2026-12-20T08:28:23.945246+09:00",
  "platform": "threads",
  "posts": [
-  {
-   "date": "2026-12-11",
-   "slot": "朝",
-   "number": 40,
-   "id": "17875477623648827",
-   "head": "AIに仕事を任せて、空いた時間。",
-   "views": 27,
-   "likes": 2,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-11",
-   "slot": "昼",
-   "number": 49,
-   "id": "18132963859887033",
-   "head": "「忙しくて時間がない」は、",
-   "views": 83,
-   "likes": 3,
-   "replies": 0,
-   "reposts": 1,
-   "quotes": 0
-  },
   {
    "date": "2026-12-11",
    "slot": "夜",
@@ -128,7 +104,7 @@
    "number": 50,
    "id": "18183153640445075",
    "head": "交流会が苦手な人へ。",
-   "views": 39,
+   "views": 40,
    "likes": 1,
    "replies": 0,
    "reposts": 0,
@@ -200,7 +176,7 @@
    "number": 60,
    "id": "18123467476778943",
    "head": "AIにコメント返信を任せてる。",
-   "views": 28,
+   "views": 29,
    "likes": 0,
    "replies": 2,
    "reposts": 0,
@@ -224,7 +200,7 @@
    "number": 55,
    "id": "18422562316091513",
    "head": "売り込みじゃなく、つながりを。",
-   "views": 30,
+   "views": 31,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -236,7 +212,7 @@
    "number": 72,
    "id": "18126546386067789",
    "head": "質問です。",
-   "views": 58,
+   "views": 60,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -248,6 +224,30 @@
    "number": 58,
    "id": "17983270080159317",
    "head": "毎日の作業、気づいたら同じことの繰り返しになってない？",
+   "views": 2,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-19",
+   "slot": "昼",
+   "number": 73,
+   "id": "18122953055053694",
+   "head": "成功してる人ほど、人に頼るのがうまい。",
+   "views": 1315,
+   "likes": 0,
+   "replies": 3,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-19",
+   "slot": "夜",
+   "number": 59,
+   "id": "17972067198227995",
+   "head": "広告にお金を払って、",
    "views": 1,
    "likes": 0,
    "replies": 0,
@@ -258,10 +258,10 @@
  "error": null,
  "followers": 162,
  "totals": {
-  "views": 959,
-  "likes": 25,
-  "replies": 9,
-  "reposts": 2,
+  "views": 2171,
+  "likes": 20,
+  "replies": 12,
+  "reposts": 1,
   "quotes": 0
  },
  "top": [
@@ -278,6 +278,18 @@
    "quotes": 0
   },
   {
+   "date": "2026-12-19",
+   "slot": "昼",
+   "number": 73,
+   "id": "18122953055053694",
+   "head": "成功してる人ほど、人に頼るのがうまい。",
+   "views": 1315,
+   "likes": 0,
+   "replies": 3,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
    "date": "2026-12-12",
    "slot": "昼",
    "number": 53,
@@ -287,18 +299,6 @@
    "likes": 5,
    "replies": 0,
    "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-11",
-   "slot": "昼",
-   "number": 49,
-   "id": "18132963859887033",
-   "head": "「忙しくて時間がない」は、",
-   "views": 83,
-   "likes": 3,
-   "replies": 0,
-   "reposts": 1,
    "quotes": 0
   }
  ]
