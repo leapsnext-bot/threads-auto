@@ -41,7 +41,7 @@ def make(text, path, kind="ai"):
 
     lab = font(40, "Bold")
     label, s, cta = {
-        "ai": ("AI司令室", "NEXT.・REN・BUSHIN　AIの部下3人の話", "AIで時間をつくって、人に会いに行く。"),
+        "ai": ("AI司令室", "NEXT.・REN・LEAPS　AIの部下3人の話", "AIで時間をつくって、人に会いに行く。"),
         "goen": ("笑縁LIVE", "オンライン交流会・参加無料", "コメントに「ご縁」で案内が届きます"),
         "shikumi": ("LEAPS KINGDOM.", "AIと人で、仕組みをつくる", "コメントに「仕組み」で案内が届きます"),
     }[kind]
