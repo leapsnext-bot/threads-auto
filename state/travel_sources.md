@@ -25,3 +25,12 @@
 - 新幹線eチケット（JRE POINT特典）35％OFF特別レート（期限：2027-01-31）https://www.eki-net.com/top/point/
 - 楽天トラベル スーパーSALE（2026年12月）（期限：2026-12-28）https://tabip.tokyo/rakuten-travel-coupon/
 - Yahoo!トラベル 超PayPay祭（期限：2027-01-01）https://travel.yahoo.co.jp/campaign/
+
+## 2026-12-21 に調べたお得情報
+- Marriott Bonvoy ポイント交換20％増量キャンペーン（ANA）（期限：2027-01-31）https://www.ana.co.jp/ja/jp/mycampaign/marriott-2026-12/
+- 冬の海外、ぜーんぶJAL Pay！マイルUPキャンペーン（期限：2027-01-15）https://www.jal.co.jp/jp/ja/jmb/jalpay/pay/campaign/2612-abroad/
+- JRE POINT 新幹線eチケット 35%引き特別レート（第3期）（期限：2027-01-31）https://tetsudo-ch.com/13044349.html
+- 広げようJALマイルライフキャンペーン（期限：2027-01-31）https://www.traicy.com/posts/20261220395788/
+- Find More in FINLAND ダブルマイルキャンペーン（期限：2027-01-31）https://www.jal.co.jp/ja-jp/campaign/inter.html
+- PontaポイントからJALのマイル交換レート25%アップキャンペーン（期限：2026-12-31）https://www.pricey.jp/web/articles/5176
+- Yahoo!トラベル 超PayPay祭（期限：2027-01-01）https://travel.yahoo.co.jp/campaign/
