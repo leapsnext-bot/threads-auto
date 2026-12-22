@@ -1,43 +1,7 @@
 {
- "updatedAt": "2026-12-21T08:49:06.898955+09:00",
+ "updatedAt": "2026-12-22T11:23:25.387320+09:00",
  "platform": "threads",
  "posts": [
-  {
-   "date": "2026-12-12",
-   "slot": "夜",
-   "number": 7,
-   "id": "17883439455633216",
-   "head": "空港のお土産、ついでにマイルのチャンスもあるで。",
-   "views": 8,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-13",
-   "slot": "朝",
-   "number": 26,
-   "id": "17921385759264910",
-   "head": "「マイル」と「ポイント」。",
-   "views": 0,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-13",
-   "slot": "昼",
-   "number": 27,
-   "id": "18138030916666454",
-   "head": "旅行の予定を立てるとき、",
-   "views": 0,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
   {
    "date": "2026-12-13",
    "slot": "夜",
@@ -164,7 +128,7 @@
    "number": 41,
    "id": "17967141950997881",
    "head": "旅行の思い出は、ずっと残る。",
-   "views": 8,
+   "views": 9,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -253,12 +217,48 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0
+  },
+  {
+   "date": "2026-12-21",
+   "slot": "昼",
+   "number": 52,
+   "id": "18100452482442183",
+   "head": "マイルを貯めるために、",
+   "views": 6,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-21",
+   "slot": "夜",
+   "number": 16,
+   "id": "18164145025508116",
+   "head": "ANAマイルって、使い道に迷って寝かせがちやない？",
+   "views": 5,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-22",
+   "slot": "朝",
+   "number": 53,
+   "id": "18081314465756921",
+   "head": "旅行に行けない理由、何がいちばん大きいですか？",
+   "views": 2,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
   }
  ],
  "error": null,
  "followers": 5,
  "totals": {
-  "views": 134,
+  "views": 140,
   "likes": 0,
   "replies": 21,
   "reposts": 0,
