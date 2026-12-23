@@ -1,43 +1,7 @@
 {
- "updatedAt": "2026-12-22T11:23:20.656823+09:00",
+ "updatedAt": "2026-12-23T09:43:42.456135+09:00",
  "platform": "threads",
  "posts": [
-  {
-   "date": "2026-12-13",
-   "slot": "夜",
-   "number": 47,
-   "id": "17994952808867426",
-   "head": "最初は、無料のオープンチャットで",
-   "views": 34,
-   "likes": 4,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-14",
-   "slot": "昼",
-   "number": 61,
-   "id": "18080556797477517",
-   "head": "SNSを見て「自分なんて」と思う日がある。",
-   "views": 32,
-   "likes": 1,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-14",
-   "slot": "夜",
-   "number": 50,
-   "id": "18183153640445075",
-   "head": "交流会が苦手な人へ。",
-   "views": 40,
-   "likes": 1,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
   {
    "date": "2026-12-15",
    "slot": "朝",
@@ -236,7 +200,7 @@
    "number": 67,
    "id": "18208595011376080",
    "head": "人と会ったとき、",
-   "views": 11,
+   "views": 12,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -248,7 +212,43 @@
    "number": 64,
    "id": "18122559410091871",
    "head": "朝いちばん、AI司令室を開く。",
-   "views": 20,
+   "views": 30,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-22",
+   "slot": "昼",
+   "number": 74,
+   "id": "17906252760477344",
+   "head": "ご縁って、大きな出会いのことだけやない。",
+   "views": 42,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-22",
+   "slot": "夜",
+   "number": 79,
+   "id": "18161196205544998",
+   "head": "フォロワーの数より、出会いの数。",
+   "views": 14,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-23",
+   "slot": "朝",
+   "number": 65,
+   "id": "18175990834487187",
+   "head": "頭の中がごちゃごちゃしてる時は、まずNEXT.に全部書き出す。",
+   "views": 13,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -256,10 +256,10 @@
   }
  ],
  "error": null,
- "followers": 162,
+ "followers": 163,
  "totals": {
-  "views": 1930,
-  "likes": 8,
+  "views": 1904,
+  "likes": 2,
   "replies": 7,
   "reposts": 0,
   "quotes": 0
@@ -278,18 +278,6 @@
    "quotes": 0
   },
   {
-   "date": "2026-12-13",
-   "slot": "夜",
-   "number": 47,
-   "id": "17994952808867426",
-   "head": "最初は、無料のオープンチャットで",
-   "views": 34,
-   "likes": 4,
-   "replies": 0,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
    "date": "2026-12-15",
    "slot": "夜",
    "number": 51,
@@ -297,6 +285,18 @@
    "head": "自分にとっては「普通」のことが、",
    "views": 22,
    "likes": 1,
+   "replies": 2,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-17",
+   "slot": "朝",
+   "number": 60,
+   "id": "18123467476778943",
+   "head": "AIにコメント返信を任せてる。",
+   "views": 29,
+   "likes": 0,
    "replies": 2,
    "reposts": 0,
    "quotes": 0
