@@ -1,35 +1,35 @@
 {
- "updatedAt": "2026-12-23T09:43:57.469914+09:00",
+ "updatedAt": "2026-12-24T09:45:49.623487+09:00",
  "today": {
   "threads_followers": {
    "value": 163,
-   "vsYesterday": 1,
-   "vsWeek": 2
+   "vsYesterday": 0,
+   "vsWeek": 1
   },
   "threads_views7d": {
-   "value": 1904,
-   "vsYesterday": -26,
-   "vsWeek": 845
+   "value": 1890,
+   "vsYesterday": -14,
+   "vsWeek": 834
   },
   "threads_likes7d": {
-   "value": 2,
-   "vsYesterday": -6,
+   "value": 0,
+   "vsYesterday": -2,
    "vsWeek": -31
   },
   "threads_replies7d": {
-   "value": 7,
-   "vsYesterday": 0,
-   "vsWeek": 2
+   "value": 5,
+   "vsYesterday": -2,
+   "vsWeek": -2
   },
   "travel_followers": {
-   "value": 6,
-   "vsYesterday": 1,
-   "vsWeek": 3
+   "value": 9,
+   "vsYesterday": 3,
+   "vsWeek": 6
   },
   "travel_views7d": {
-   "value": 160,
-   "vsYesterday": 20,
-   "vsWeek": 78
+   "value": 163,
+   "vsYesterday": 3,
+   "vsWeek": 90
   },
   "travel_likes7d": {
    "value": 0,
@@ -42,21 +42,21 @@
    "vsWeek": 0
   },
   "x_followers": {
-   "value": 18,
-   "vsYesterday": 0,
-   "vsWeek": -1
+   "value": 19,
+   "vsYesterday": 1,
+   "vsWeek": 0
   },
   "x_posts": {
-   "value": 90,
+   "value": 95,
    "vsYesterday": 5,
-   "vsWeek": 20
+   "vsWeek": 23
   }
  },
  "lines": [
-  "Threads（メイン）フォロワー：163（前日比 +1・7日前比 +2）",
-  "Threads（旅行）フォロワー：6（前日比 +1・7日前比 +3）",
-  "Xフォロワー：18（前日比 +0・7日前比 -1）",
-  "メイン 直近7日の表示：1,904（前日比 -26・7日前比 +845）",
-  "旅行 直近7日の表示：160（前日比 +20・7日前比 +78）"
+  "Threads（メイン）フォロワー：163（前日比 +0・7日前比 +1）",
+  "Threads（旅行）フォロワー：9（前日比 +3・7日前比 +6）",
+  "Xフォロワー：19（前日比 +1・7日前比 +0）",
+  "メイン 直近7日の表示：1,890（前日比 -14・7日前比 +834）",
+  "旅行 直近7日の表示：163（前日比 +3・7日前比 +90）"
  ]
 }

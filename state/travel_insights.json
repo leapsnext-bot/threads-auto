@@ -1,31 +1,7 @@
 {
- "updatedAt": "2026-12-23T09:43:50.127366+09:00",
+ "updatedAt": "2026-12-24T09:45:43.950761+09:00",
  "platform": "threads",
  "posts": [
-  {
-   "date": "2026-12-14",
-   "slot": "昼",
-   "number": 29,
-   "id": "18379711396245499",
-   "head": "飛行機に乗る回数が少なくても、",
-   "views": 1,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-14",
-   "slot": "夜",
-   "number": 9,
-   "id": "18490580380113040",
-   "head": "ANAマイルをマリオットボンヴォイのポイントに替えるなら、年末年始のうちに知っと",
-   "views": 13,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
   {
    "date": "2026-12-15",
    "slot": "朝",
@@ -248,7 +224,31 @@
    "number": 17,
    "id": "18127918783930687",
    "head": "海外に行く予定のある人、JAL Payって知ってる？",
-   "views": 12,
+   "views": 13,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-23",
+   "slot": "昼",
+   "number": 55,
+   "id": "18032067239870116",
+   "head": "ホテルを予約するとき、",
+   "views": 5,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-23",
+   "slot": "夜",
+   "number": 18,
+   "id": "18154429090577207",
+   "head": "JRE POINTをためてる人、1月の新幹線はチェックしといて。",
+   "views": 11,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -256,9 +256,9 @@
   }
  ],
  "error": null,
- "followers": 6,
+ "followers": 9,
  "totals": {
-  "views": 160,
+  "views": 163,
   "likes": 0,
   "replies": 21,
   "reposts": 0,
@@ -290,11 +290,11 @@
    "quotes": 0
   },
   {
-   "date": "2026-12-14",
+   "date": "2026-12-20",
    "slot": "夜",
-   "number": 9,
-   "id": "18490580380113040",
-   "head": "ANAマイルをマリオットボンヴォイのポイントに替えるなら、年末年始のうちに知っと",
+   "number": 15,
+   "id": "18045379865814631",
+   "head": "Yahoo!トラベルの超PayPay祭が、2027年1月1日の正午まで開催中やで",
    "views": 13,
    "likes": 0,
    "replies": 1,
