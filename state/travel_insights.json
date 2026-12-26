@@ -1,31 +1,7 @@
 {
- "updatedAt": "2026-12-26T09:31:58.830081+09:00",
+ "updatedAt": "2026-12-27T08:59:42.881802+09:00",
  "platform": "threads",
  "posts": [
-  {
-   "date": "2026-12-16",
-   "slot": "夜",
-   "number": 11,
-   "id": "18233622862328898",
-   "head": "Pontaポイントをためてる人、年内にチェックしといてほしいことがあるねん。20",
-   "views": 4,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-17",
-   "slot": "朝",
-   "number": 40,
-   "id": "18408809671206824",
-   "head": "「お得な方法って、なんか難しそう」",
-   "views": 3,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
   {
    "date": "2026-12-17",
    "slot": "昼",
@@ -236,7 +212,7 @@
    "number": 57,
    "id": "18343323073279416",
    "head": "旅は、出かける前から始まってる。",
-   "views": 3,
+   "views": 12,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -253,12 +229,36 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0
+  },
+  {
+   "date": "2026-12-26",
+   "slot": "昼",
+   "number": 58,
+   "id": "17967759482999079",
+   "head": "今年中に、もう1回旅行に行くとしたら、",
+   "views": 7,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-26",
+   "slot": "夜",
+   "number": 21,
+   "id": "18509611891104281",
+   "head": "年内にポイントの置き場所を見直したい人、ちょっと待って。",
+   "views": 12,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
   }
  ],
  "error": null,
  "followers": 13,
  "totals": {
-  "views": 190,
+  "views": 211,
   "likes": 0,
   "replies": 21,
   "reposts": 0,
