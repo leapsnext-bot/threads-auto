@@ -34,3 +34,12 @@
 - Find More in FINLAND ダブルマイルキャンペーン（期限：2027-01-31）https://www.jal.co.jp/ja-jp/campaign/inter.html
 - PontaポイントからJALのマイル交換レート25%アップキャンペーン（期限：2026-12-31）https://www.pricey.jp/web/articles/5176
 - Yahoo!トラベル 超PayPay祭（期限：2027-01-01）https://travel.yahoo.co.jp/campaign/
+
+## 2026-12-28 に調べたお得情報
+- ANA Marriott Bonvoyポイント移行20％増量キャンペーン（期限：2027-01-31）https://www.traicy.com/posts/20261211395293/
+- 冬の海外、ぜーんぶJAL Pay！マイルUPキャンペーン（期限：2027-01-15）https://www.jal.co.jp/jp/ja/jmb/jalpay/pay/campaign/2612-abroad/
+- 新幹線eチケット（JRE POINT特典）交換ポイント35％引き（期限：2027-01-31）https://travel.watch.impress.co.jp/docs/news/2081522.html
+- JAL ヘルシンキ線 ダブルマイルキャンペーン（期限：2027-01-31）https://www.jal.co.jp/jp/ja/121campaign/2026/11-hel-wmile/
+- JAL 冬のマイルアップキャンペーン（ビックカメラ）（期限：2027-02-28）https://www.jal.co.jp/ja-jp/campaign/mileage.html
+- JAL Life Status プログラム3周年 ダブルLife Statusポイントキャンペーン（期限：2027-03-31）https://www.jal.co.jp/ja-jp/campaign/mileage.html
+- 百貨店3社合同 冬のボーナスマイルキャンペーン（期限：2027-01-15）https://www.ana.co.jp/ja/jp/mycampaign/
