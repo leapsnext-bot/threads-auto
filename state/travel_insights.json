@@ -1,31 +1,7 @@
 {
- "updatedAt": "2026-12-27T08:59:42.881802+09:00",
+ "updatedAt": "2026-12-28T09:13:37.691400+09:00",
  "platform": "threads",
  "posts": [
-  {
-   "date": "2026-12-17",
-   "slot": "昼",
-   "number": 41,
-   "id": "17967141950997881",
-   "head": "旅行の思い出は、ずっと残る。",
-   "views": 9,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-17",
-   "slot": "夜",
-   "number": 12,
-   "id": "18020934539985681",
-   "head": "セゾン・UCカードの永久不滅ポイント、ためっぱなしになってへん？2026年12月",
-   "views": 7,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
   {
    "date": "2026-12-18",
    "slot": "昼",
@@ -212,7 +188,7 @@
    "number": 57,
    "id": "18343323073279416",
    "head": "旅は、出かける前から始まってる。",
-   "views": 12,
+   "views": 16,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -253,12 +229,36 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0
+  },
+  {
+   "date": "2026-12-27",
+   "slot": "昼",
+   "number": 59,
+   "id": "17922624630515892",
+   "head": "マイルは貯めるより、失効させへんことのほうが大事やったりする。",
+   "views": 7,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-27",
+   "slot": "夜",
+   "number": 22,
+   "id": "18145360510732066",
+   "head": "次の旅の宿、もう押さえた？",
+   "views": 11,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
   }
  ],
  "error": null,
  "followers": 13,
  "totals": {
-  "views": 211,
+  "views": 217,
   "likes": 0,
   "replies": 21,
   "reposts": 0,
@@ -290,12 +290,12 @@
    "quotes": 0
   },
   {
-   "date": "2026-12-18",
-   "slot": "夜",
-   "number": 13,
-   "id": "18083279057427066",
-   "head": "JR東日本の新幹線に、ポイントで乗れるって知ってた？JRE POINTを新幹線e",
-   "views": 14,
+   "date": "2026-12-25",
+   "slot": "昼",
+   "number": 57,
+   "id": "18343323073279416",
+   "head": "旅は、出かける前から始まってる。",
+   "views": 16,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
