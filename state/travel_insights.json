@@ -1,43 +1,7 @@
 {
- "updatedAt": "2026-12-29T12:11:58.310561+09:00",
+ "updatedAt": "2026-12-30T10:33:46.543764+09:00",
  "platform": "threads",
  "posts": [
-  {
-   "date": "2026-12-19",
-   "slot": "夜",
-   "number": 14,
-   "id": "18615826732066196",
-   "head": "宿を取るなら、楽天トラベルのスーパーSALEがまだ続いてるで。本セールは2026",
-   "views": 17,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-20",
-   "slot": "昼",
-   "number": 44,
-   "id": "18032464031865746",
-   "head": "旅行の計画を立てるのが好きな人、いますか？",
-   "views": 9,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-20",
-   "slot": "夜",
-   "number": 15,
-   "id": "18045379865814631",
-   "head": "Yahoo!トラベルの超PayPay祭が、2027年1月1日の正午まで開催中やで",
-   "views": 13,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
   {
    "date": "2026-12-21",
    "slot": "昼",
@@ -253,12 +217,48 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "昼",
+   "number": 69,
+   "id": "18044144834898289",
+   "head": "ポイントをマイルに替えるとき、交換レートのチェックしてる？",
+   "views": 5,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "夜",
+   "number": 24,
+   "id": "18097738805704773",
+   "head": "年末年始に海外へ行く人、JAL Payって知ってる？",
+   "views": 18,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "朝",
+   "number": 70,
+   "id": "18161469157519629",
+   "head": "航空会社のセールは、年に何回もやってる。",
+   "views": 7,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
   }
  ],
  "error": null,
  "followers": 13,
  "totals": {
-  "views": 253,
+  "views": 244,
   "likes": 0,
   "replies": 21,
   "reposts": 0,
