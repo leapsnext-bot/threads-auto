@@ -1,43 +1,7 @@
 {
- "updatedAt": "2027-01-01T10:37:32.823994+09:00",
+ "updatedAt": "2027-01-02T10:36:17.984474+09:00",
  "platform": "threads",
  "posts": [
-  {
-   "date": "2026-12-23",
-   "slot": "夜",
-   "number": 18,
-   "id": "18154429090577207",
-   "head": "JRE POINTをためてる人、1月の新幹線はチェックしといて。",
-   "views": 11,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-24",
-   "slot": "昼",
-   "number": 56,
-   "id": "18065832770650030",
-   "head": "旅行の情報って、調べるほど迷いませんか？",
-   "views": 9,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-24",
-   "slot": "夜",
-   "number": 19,
-   "id": "17961289023299222",
-   "head": "飛行機に乗る以外でも、JALのLife Statusポイントがついてくる企画があ",
-   "views": 19,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
   {
    "date": "2026-12-25",
    "slot": "昼",
@@ -236,7 +200,7 @@
    "number": 26,
    "id": "18036615215873664",
    "head": "ヘルシンキ行きを考えてる人に、ちょっとええ話。",
-   "views": 15,
+   "views": 16,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -253,18 +217,66 @@
    "replies": 1,
    "reposts": 0,
    "quotes": 0
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "昼",
+   "number": 75,
+   "id": "18462973525121017",
+   "head": "飛行機の旅で、意外と見落としがちなのが手荷物のルール。",
+   "views": 22,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "夜",
+   "number": 27,
+   "id": "18085890131735939",
+   "head": "ビックカメラで買い物する人、マイルの使い道もちょっと見てほしい。",
+   "views": 26,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
+  {
+   "date": "2027-01-02",
+   "slot": "朝",
+   "number": 76,
+   "id": "18476696122138589",
+   "head": "家族でマイルを使うとき、誰のマイルをどう使えるか、知ってる？",
+   "views": 7,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
   }
  ],
  "error": null,
- "followers": 13,
+ "followers": 12,
  "totals": {
-  "views": 259,
+  "views": 276,
   "likes": 0,
   "replies": 21,
   "reposts": 0,
   "quotes": 0
  },
  "top": [
+  {
+   "date": "2027-01-01",
+   "slot": "夜",
+   "number": 27,
+   "id": "18085890131735939",
+   "head": "ビックカメラで買い物する人、マイルの使い道もちょっと見てほしい。",
+   "views": 26,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0
+  },
   {
    "date": "2026-12-25",
    "slot": "昼",
@@ -284,18 +296,6 @@
    "id": "18379827928208178",
    "head": "新幹線の切符、いつも駅の窓口で買うのが流れになってへん？",
    "views": 24,
-   "likes": 0,
-   "replies": 1,
-   "reposts": 0,
-   "quotes": 0
-  },
-  {
-   "date": "2026-12-24",
-   "slot": "夜",
-   "number": 19,
-   "id": "17961289023299222",
-   "head": "飛行機に乗る以外でも、JALのLife Statusポイントがついてくる企画があ",
-   "views": 19,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
